@@ -31,7 +31,6 @@ export default defineConfig(({ isSsrBuild }) => ({
         manualChunks(id) {
           if (!id.includes('node_modules')) return;
           if (id.includes('/lucide-react/')) return 'vendor-lucide';
-          if (id.includes('/framer-motion/')) return 'vendor-framer';
           if (REACT_CORE.test(id)) return 'vendor-react';
           return 'vendor';
         }

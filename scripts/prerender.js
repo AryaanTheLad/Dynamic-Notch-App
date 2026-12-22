@@ -11,12 +11,13 @@ import {
   AUTHOR,
   SOCIAL,
   DEMO_VIDEO,
-  FIRST_LAUNCH_STEPS,
+  HOME_META,
   DISAMBIGUATION,
   buildLlmsTxt,
 } from '../src/data/product.js';
 import { COMPETITORS } from '../src/data/competitors.js';
 import { landingFaqs } from '../src/data/landingFaqs.js';
+import { PAGE_META } from '../src/data/pageMeta.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -89,12 +90,11 @@ const VIDEO = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
   "@id": `${SITE_URL}/#demo-video`,
-  "name": "Dynamic Notch 4.0 running on a MacBook",
+  "name": "Dynamic Notch 5.0: a tour of the new notch",
   "description":
-    "A screen recording of Dynamic Notch 4.0 in use: dragging files into the MacBook " +
-    "notch, controlling playback, writing a note, reading clipboard history, sampling a " +
-    "colour with its contrast ratio, checking the calendar, and changing themes, all " +
-    "without leaving the app in front.",
+    "Dynamic Notch 5.0 recorded with sample songs, events and files: the notch opening, synced " +
+    "lyrics, the file tray, calendar, weather, notes, clipboard history, the colour picker, a " +
+    "timer, the volume display, music on the lock screen and the themes.",
   "thumbnailUrl": `${SITE_URL}${DEMO_VIDEO.poster}`,
   "contentUrl": `${SITE_URL}${DEMO_VIDEO.src}`,
   "encodingFormat": "video/mp4",
@@ -103,28 +103,6 @@ const VIDEO = {
   "height": DEMO_VIDEO.height,
   "uploadDate": DEMO_VIDEO.uploadDate,
   "publisher": { "@id": `${SITE_URL}/#organization` },
-};
-
-/** Mirrors the rendered steps in `src/components/FirstLaunch.tsx`. */
-const HOW_TO = {
-  "@context": "https://schema.org",
-  "@type": "HowTo",
-  "name": "How to install Dynamic Notch on a MacBook",
-  "description":
-    "Dynamic Notch is signed and notarized by Apple, so it opens like any other Mac " +
-    "app. There is no Gatekeeper warning and no right-click workaround.",
-  "totalTime": "PT2M",
-  "tool": [
-    {
-      "@type": "HowToTool",
-      "name": `MacBook with ${REQUIREMENTS.architecture}, ${REQUIREMENTS.minMacOSLabel}`,
-    },
-  ],
-  "step": FIRST_LAUNCH_STEPS.map((text, index) => ({
-    "@type": "HowToStep",
-    "position": index + 1,
-    "text": text,
-  })),
 };
 
 /**
@@ -145,16 +123,14 @@ function faqSchemaFor(route) {
 }
 
 /**
- * The comparison page's six apps as an `ItemList`.
+ * The comparison page's eight apps as an `ItemList`.
  *
  * This is the block that decides whether an answer engine asked "which Mac notch app is
  * best" can quote the page as a comparison rather than as one vendor's advert. Each item
  * carries the competitor's own URL, not a link back here, because a list that points
  * every entry at the author is not a comparison and will not be read as one.
  *
- * `offers` is emitted only for prices confirmed on the developer's own site. Asserting a
- * machine-readable price for a rival on the strength of someone else's roundup is how
- * structured data ends up spreading a wrong number, see src/data/competitors.js.
+ * Prices are the ones read on each maker's own page, see src/data/competitors.js.
  */
 function comparisonListSchema() {
   return {
@@ -175,16 +151,25 @@ function comparisonListSchema() {
         "url": app.self ? SITE_URL : app.url,
       };
 
-      if (app.priceVerified) {
-        item.offers = {
-          "@type": "Offer",
-          "price": app.price === 'Free' ? '0' : app.price.replace(/[^0-9.]/g, ''),
-          "priceCurrency": "USD",
-        };
-      }
+      item.offers = { "@type": "Offer", "price": app.amount, "priceCurrency": app.currency };
 
       return { "@type": "ListItem", "position": index + 1, "item": item };
     }),
+  };
+}
+
+/** Who wrote the page and when it last changed, for the guides and comparisons. */
+function articleSchema(route, meta) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": meta.title,
+    "description": meta.description,
+    "author": PERSON,
+    "publisher": { "@id": `${SITE_URL}/#organization` },
+    "image": OG_IMAGE,
+    "dateModified": meta.updated,
+    "mainEntityOfPage": canonicalFor(route),
   };
 }
 
@@ -267,8 +252,8 @@ function replaceOrInsertSchema(html, schemaObj) {
 const PAGES = [
   {
     route: '/',
-    title: 'Dynamic Notch: Turn the MacBook Notch Into a Dynamic Island',
-    description: `Dynamic Notch is a native macOS app that turns the MacBook notch into a control centre: file tray, media controls, clipboard history, notes, timer, calendar, colour picker and weather. ${PRICE.display} once, no subscription.`,
+    title: HOME_META.title,
+    description: HOME_META.description,
     type: 'website',
     schema: [
       {
@@ -281,11 +266,9 @@ const PAGES = [
         "applicationCategory": "UtilitiesApplication",
         "applicationSubCategory": "Menu bar and desktop utility",
         "description":
-          "A native macOS utility that brings Dynamic Island functionality to the MacBook " +
-          "notch. Hover the notch or press a keyboard shortcut and it expands into a panel " +
-          "with a file tray, media controls, clipboard history, quick notes, a timer, " +
-          "calendar events, a colour picker with contrast checking, a camera mirror, " +
-          "weather and the system volume and brightness HUD.",
+          "A Mac app that turns the MacBook notch into a Dynamic Island. Point at the notch and it " +
+          "opens into a panel with music and synced lyrics, a file tray, clipboard history, notes, a " +
+          "timer, calendar events, a colour picker with contrast checking, a camera mirror and weather.",
         // schema.org's field for "there are other things with this name, here is which
         // one this is". Three unrelated projects share the name, see DISAMBIGUATION in
         // src/data/product.js.
@@ -293,9 +276,9 @@ const PAGES = [
         "url": SITE_URL,
         "softwareVersion": VERSION,
         "screenshot": [
-          `${SITE_URL}/shots/4.0/media.webp`,
-          `${SITE_URL}/shots/4.0/files.webp`,
-          `${SITE_URL}/shots/4.0/colour.webp`,
+          `${SITE_URL}/shots/5.0/lyrics.webp`,
+          `${SITE_URL}/shots/5.0/files.webp`,
+          `${SITE_URL}/shots/5.0/home.webp`,
         ],
         "video": { "@id": `${SITE_URL}/#demo-video` },
         "publisher": { "@id": `${SITE_URL}/#organization` },
@@ -332,88 +315,52 @@ const PAGES = [
   // The keyword-targeted category pages. These carry the queries the home page cannot:
   // it is a product page and ranks for the brand, while "best mac notch apps" and
   // "dynamic island for mac" are category questions that need a page each.
-  {
-    route: '/best-mac-notch-apps',
-    title: 'The Best Mac Notch Apps in 2026, Compared Honestly',
-    breadcrumbTitle: 'Best Mac notch apps',
-    description:
-      'Six MacBook notch apps compared on price, licence and what each is actually good at: ' +
-      'Dynamic Notch, Boring Notch, NotchNook, Alcove, MediaMate and DynamicLake. Prices read ' +
-      'at source, written by the developer of one of them.',
+  ...Object.entries(PAGE_META).map(([route, meta]) => ({
+    route,
+    title: meta.title,
+    breadcrumbTitle: meta.crumb,
+    description: meta.description,
     type: 'article',
-    priority: '0.9',
-    lastmod: '2026-08-16',
-    schema: [comparisonListSchema(), faqSchemaFor('/best-mac-notch-apps')],
-  },
-  {
-    route: '/dynamic-island-for-mac',
-    title: 'Dynamic Island for Mac: How to Get One on a MacBook',
-    breadcrumbTitle: 'Dynamic Island for Mac',
-    description:
-      'macOS has no built-in Dynamic Island, but the MacBook notch can behave like one. What ' +
-      'the Dynamic Island does on iPhone, why the Mac never got it, and how to add media ' +
-      `controls, a file tray and live timers to the notch for ${PRICE.display}.`,
-    type: 'article',
-    priority: '0.9',
-    lastmod: '2026-08-16',
-    schema: faqSchemaFor('/dynamic-island-for-mac'),
-  },
-  {
-    route: '/mac-notch-app',
-    title: 'Mac Notch Apps: What They Do and Which One to Use',
-    breadcrumbTitle: 'Mac notch apps',
-    description:
-      'A Mac notch app puts the empty space beside the MacBook notch to work: media controls, ' +
-      'a file tray, clipboard history and timers. What they do, the menu bar problem they ' +
-      'solve, and how to choose one.',
-    type: 'article',
-    priority: '0.9',
-    lastmod: '2026-08-16',
-    schema: faqSchemaFor('/mac-notch-app'),
-  },
-  {
-    route: '/alternatives/notchnook',
-    title: 'NotchNook Alternatives for Mac: 5 Options Compared',
-    breadcrumbTitle: 'NotchNook alternatives',
-    description:
-      'Looking for a NotchNook alternative? Five MacBook notch apps compared on price, licence ' +
-      `and breadth, including the free open-source option and a ${PRICE.display} one-time ` +
-      'purchase covering sixteen modules.',
-    type: 'article',
-    priority: '0.8',
-    lastmod: '2026-08-16',
-    schema: faqSchemaFor('/alternatives/notchnook'),
-  },
-  {
-    route: '/alternatives/boring-notch',
-    title: 'Boring Notch Alternatives: 5 Mac Notch Apps Compared',
-    breadcrumbTitle: 'Boring Notch alternatives',
-    description:
-      'Boring Notch is free and open source, and for most people it is enough. If you need ' +
-      'clipboard history, notes, a colour picker or a support inbox, here are the alternatives ' +
-      'worth paying for, compared honestly.',
-    type: 'article',
-    priority: '0.8',
-    lastmod: '2026-08-16',
-    schema: faqSchemaFor('/alternatives/boring-notch'),
-  },
+    priority: meta.priority,
+    lastmod: meta.updated,
+    schema: [
+      articleSchema(route, meta),
+      ...(route === '/best-mac-notch-apps' ? [comparisonListSchema()] : []),
+      faqSchemaFor(route),
+    ],
+  })),
   {
     route: '/blog',
-    title: 'Dynamic Notch Blog: MacBook Notch Utilities and Customization',
-    description: 'Guides on the MacBook notch: how to hide it, how to customize it, how to turn it into a Dynamic Island, and how a native Mac utility keeps your menu bar clear.',
+    title: 'MacBook Notch Guides and Tips: Dynamic Notch Blog',
+    description: 'Practical guides to the MacBook notch: hide it, customise it, fix menu bar icons stuck behind it, and make the space useful.',
     type: 'website',
     schema: {
       "@context": "https://schema.org",
       "@type": "Blog",
       "name": "Dynamic Notch Blog",
-      "description": "Guides on the MacBook notch: how to hide it, how to customize it, how to turn it into a Dynamic Island, and how a native Mac utility keeps your menu bar clear.",
+      "description": "Practical guides to the MacBook notch: hide it, customise it, fix menu bar icons stuck behind it, and make the space useful.",
       "url": "https://www.dynamicnotch.tech/blog",
       "publisher": { "@id": `${SITE_URL}/#organization` }
     }
   },
   {
+    route: '/blog/menu-bar-icons-hidden-behind-notch',
+    title: 'Menu Bar Icons Hidden Behind the Notch? How to Fix It',
+    description: 'Mac menu bar icons missing or hidden behind the notch? Why macOS stops drawing them, how to get them back for free, and which apps help.',
+    type: 'article',
+    priority: '0.9',
+    schema: {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Menu Bar Icons Hidden Behind the Notch? How to Fix It",
+      "description": "Mac menu bar icons missing or hidden behind the notch? Why macOS stops drawing them, how to get them back for free, and which apps help.",
+      "datePublished": "2026-12-22",
+      "url": "https://www.dynamicnotch.tech/blog/menu-bar-icons-hidden-behind-notch"
+    }
+  },
+  {
     route: '/blog/founder-journey-first-payout',
-    title: 'Behind the Launch: What It Feels Like to Ship a Mac App and Earn Your First Payout - Dynamic Notch Blog',
+    title: 'Shipping a Mac App and Earning Your First Payout',
     description: "From late-night Swift debugging to pressing 'Publish', and that unforgettable email notification for your very first payout as an indie founder.",
     type: 'article',
     schema: {
@@ -431,7 +378,7 @@ const PAGES = [
   },
   {
     route: '/blog/native-swift-vs-electron',
-    title: 'Why Native Swift Apps are Making a Massive Comeback on macOS - Dynamic Notch Blog',
+    title: 'Why Native Swift Apps are Making a Massive Comeback on macOS',
     description: 'In an era dominated by RAM-heavy web wrappers, native Swift development delivers the lightweight, hyper-responsive software Mac users deserve.',
     type: 'article',
     schema: {
@@ -449,13 +396,13 @@ const PAGES = [
   },
   {
     route: '/blog/mac-power-user-hacks',
-    title: '5 Essential macOS Customization Hacks for Power Users in 2026 - Dynamic Notch Blog',
+    title: '5 macOS Customisation Hacks for Power Users in 2026',
     description: "Real speed on a Mac comes from cutting the small errands, not from writing scripts. Five changes that remove window switching from your day.",
     type: 'article',
     schema: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
-      "headline": "5 Essential macOS Customization Hacks for Power Users in 2026",
+      "headline": "5 macOS Customisation Hacks for Power Users in 2026",
       "description": "Real speed on a Mac comes from cutting the small errands, not from writing scripts. Five changes that remove window switching from your day.",
       "author": {
         "@type": "Person",
@@ -470,26 +417,26 @@ const PAGES = [
   // copy had drifted from the product (it claimed M2-and-later and "under 0.1% CPU").
   {
     route: '/blog/why-dynamic-island-mac',
-    title: 'Why Your Mac Deserves a Dynamic Island - Dynamic Notch Blog',
-    description: "Apple gave the iPhone cutout timers, playback and live activities. On the Mac the same space was left static. Here is what happens when it is not.",
+    title: 'Why Your Mac Deserves a Dynamic Island',
+    description: "Most MacBooks have a notch that does nothing when you touch it. Here is what a Dynamic Island could do with that space, and what Apple does now.",
     type: 'article',
     schema: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "Why Your Mac Deserves a Dynamic Island",
-      "description": "Apple gave the iPhone cutout timers, playback and live activities. On the Mac the same space was left static. Here is what happens when it is not.",
+      "description": "Most MacBooks have a notch that does nothing when you touch it. Here is what a Dynamic Island could do with that space, and what Apple does now.",
       "author": {
         "@type": "Person",
         "name": "Aryaan"
       },
       "datePublished": "2026-01-02",
-      "dateModified": "2026-08-13",
+      "dateModified": "2026-12-22",
       "url": "https://www.dynamicnotch.tech/blog/why-dynamic-island-mac"
     }
   },
   {
     route: '/blog/boost-productivity',
-    title: 'How Dynamic Notch Supercharges Productivity - Dynamic Notch Blog',
+    title: 'How Dynamic Notch Supercharges Productivity',
     description: 'Every time you stop writing code to open Spotify, wait for it, and hit next, you pay for it twice: once in seconds and once in focus.',
     type: 'article',
     schema: {
@@ -507,7 +454,7 @@ const PAGES = [
   },
   {
     route: '/blog/minimalist-setup',
-    title: 'Dynamic Notch and the Minimalist Desk Setup - Dynamic Notch Blog',
+    title: 'Dynamic Notch and the Minimalist Desk Setup',
     description: 'True aesthetic equilibrium requires digital minimalism. Declutter your menu bar and your desktop.',
     type: 'article',
     schema: {
@@ -525,62 +472,64 @@ const PAGES = [
   },
   {
     route: '/blog/notch-customization',
-    title: 'How Much Can You Customize the macOS Notch? - Dynamic Notch Blog',
-    description: "The notch does not have to look like a black rectangle. Themes, accent colours, module order and what shows on the collapsed bar are all yours to set.",
+    title: 'How Much Can You Customize the macOS Notch?',
+    description: "Seven themes, nine looks for the closed notch, and tabs and widgets you can drag around. What you can change in Dynamic Notch 5.0 and what you cannot.",
     type: 'article',
     schema: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "How Much Can You Customize the macOS Notch?",
-      "description": "The notch does not have to look like a black rectangle. Themes, accent colours, module order and what shows on the collapsed bar are all yours to set.",
+      "description": "Seven themes, nine looks for the closed notch, and tabs and widgets you can drag around. What you can change in Dynamic Notch 5.0 and what you cannot.",
       "author": {
         "@type": "Person",
         "name": "Aryaan"
       },
       "datePublished": "2026-03-01",
+      "dateModified": "2026-12-22",
       "url": "https://www.dynamicnotch.tech/blog/notch-customization"
     }
   },
   {
     route: '/blog/battery-efficiency',
-    title: 'Does Dynamic Notch Affect Your MacBook Battery Life? - Dynamic Notch Blog',
-    description: 'Learn how Dynamic Notch runs natively and silently in the background without draining your battery or slowing down your pro apps.',
+    title: 'Does Dynamic Notch Affect Your MacBook Battery Life?',
+    description: 'The memory and processor numbers for Dynamic Notch 5.0, how we measured them, and how to check them on your own Mac.',
     type: 'article',
     schema: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
       "headline": "Does Dynamic Notch Affect Your MacBook Battery Life?",
-      "description": "Learn how Dynamic Notch runs natively and silently in the background without draining your battery or slowing down your pro apps.",
+      "description": "The memory and processor numbers for Dynamic Notch 5.0, how we measured them, and how to check them on your own Mac.",
       "author": {
         "@type": "Person",
         "name": "Aryaan"
       },
       "datePublished": "2026-03-20",
+      "dateModified": "2026-12-22",
       "url": "https://www.dynamicnotch.tech/blog/battery-efficiency"
     }
   },
   {
     route: '/blog/how-to-hide-macbook-notch',
-    title: 'How to Hide the MacBook Notch (and Why You Might Not Want To) - Dynamic Notch Blog',
-    description: 'Five ways to hide the MacBook notch, including the built-in macOS setting most people miss, plus the menu bar problem hiding it does not solve.',
+    title: 'How to Hide the Notch on a MacBook Air or Pro (5 Ways)',
+    description: 'Five ways to hide the MacBook notch on Air and Pro, including the setting built into macOS, and what to do about menu bar icons that vanish behind it.',
     type: 'article',
     schema: {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
-      "headline": "How to Hide the MacBook Notch (and Why You Might Not Want To)",
-      "description": "Five ways to hide the MacBook notch, including the built-in macOS setting most people miss, plus the menu bar problem hiding it does not solve.",
+      "headline": "How to Hide the Notch on a MacBook Air or Pro (5 Ways)",
+      "description": "Five ways to hide the MacBook notch on Air and Pro, including the setting built into macOS, and what to do about menu bar icons that vanish behind it.",
       "author": {
         "@type": "Person",
         "name": "Aryaan"
       },
       "datePublished": "2026-04-19",
-      "dateModified": "2026-08-13",
+      "dateModified": "2026-12-22",
       "url": "https://www.dynamicnotch.tech/blog/how-to-hide-macbook-notch"
     }
   },
   {
     route: '/blog/versionUpdate',
-    title: 'Major App Updates and Performance Optimizations - Dynamic Notch Blog',
+    title: 'Major App Updates and Performance Optimizations',
     description: 'We have added multi file dragging and opening functionality, fixed bug errors, and made the app more optimized for a seamless experience.',
     type: 'article',
     schema: {
@@ -616,16 +565,16 @@ const PAGES = [
   },
   {
     route: '/changelog',
-    title: 'Changelog - Dynamic Notch',
+    title: "Dynamic Notch 5.0: What's New and Full Changelog",
     breadcrumbTitle: 'Changelog',
-    description: `Every Dynamic Notch release, what changed in it, and the minimum macOS it needs. Currently on ${VERSION}.`,
+    description: 'Dynamic Notch 5.0 brings a Liquid Glass design, synced lyrics, a lock screen player, a weather tab, calendar editing and a new file tray. Free update.',
     type: 'website',
     priority: '0.6'
   }
 ];
 
 /** Fallback <lastmod> for pages that are not dated articles. Bump when core pages change. */
-const CORE_LASTMOD = '2026-10-18';
+const CORE_LASTMOD = '2026-12-22';
 
 /**
  * The one place a page's absolute URL is built. Used for the canonical tag, og:url and
@@ -635,10 +584,10 @@ function canonicalFor(route) {
   return `${SITE_URL}${route === '/' ? '' : route}`;
 }
 
-/** datePublished from a single-object BlogPosting schema, or null. */
+/** The newest date from a single-object BlogPosting schema, or null. */
 function articleDate(page) {
   if (!page.schema || Array.isArray(page.schema)) return null;
-  return page.schema.datePublished ?? null;
+  return page.schema.dateModified ?? page.schema.datePublished ?? null;
 }
 
 function priorityFor(route) {
@@ -742,7 +691,7 @@ function enrichSchema(schema, page) {
   const breadcrumbs = breadcrumbsFor(page.route, page.breadcrumbTitle ?? page.title);
   if (breadcrumbs) enriched.push(breadcrumbs);
 
-  if (page.route === '/') enriched.push(ORGANIZATION, WEBSITE, VIDEO, HOW_TO);
+  if (page.route === '/') enriched.push(ORGANIZATION, WEBSITE, VIDEO);
 
   return enriched;
 }
@@ -777,6 +726,22 @@ function verifyRouteCoverage() {
  * `String.replace` would interpret `$&` and `$1` in a string replacement as capture
  * references and silently corrupt the output.
  */
+/**
+ * Puts the stylesheet in the page itself. It is about 14 KB compressed, and waiting for it
+ * as a separate file was the longest thing between a click in search and a drawn page.
+ */
+function inlineStyles(html) {
+  const link = /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/;
+  const found = html.match(link);
+  if (!found) throw new Error('no stylesheet link in the built template; update inlineStyles().');
+  const css = fs.readFileSync(path.join(DIST_DIR, found[1]), 'utf-8');
+  return html
+    .replace(link, () => `<style>${css}</style>`)
+    // The page is complete without its scripts, so let the picture and the text go first.
+    .replace(/<script type="module" crossorigin/g, '<script type="module" fetchpriority="low" crossorigin')
+    .replace(/<link rel="modulepreload" crossorigin/g, '<link rel="modulepreload" fetchpriority="low" crossorigin');
+}
+
 function injectApp(html, appHtml) {
   if (!html.includes(ROOT_DIV)) {
     throw new Error(
@@ -847,7 +812,7 @@ async function main() {
     softwareApp.fileSize = `${Math.round(fileSize / 1024)}KB`;
   }
 
-  const baseHtml = fs.readFileSync(TEMPLATE_PATH, 'utf-8');
+  const baseHtml = inlineStyles(fs.readFileSync(TEMPLATE_PATH, 'utf-8'));
   console.log(`Pre-rendering ${PAGES.length} routes...`);
 
   for (const page of PAGES) {

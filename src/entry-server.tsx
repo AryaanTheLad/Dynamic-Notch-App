@@ -1,9 +1,7 @@
 import { StrictMode } from 'react';
 import { StaticRouter } from 'react-router-dom';
 import { prerender } from 'react-dom/static';
-import { LazyMotion } from 'framer-motion';
 import { AppShell } from './App';
-import { motionFeatures } from './lib/motion';
 
 /**
  * Build-time server render of one route.
@@ -36,11 +34,9 @@ const DEFERRED_BOUNDARY = /\$RC\(|<div hidden id="S:/;
 async function renderOnce(url: string): Promise<string> {
   const { prelude } = await prerender(
     <StrictMode>
-      <LazyMotion features={motionFeatures} strict>
-        <StaticRouter location={url}>
-          <AppShell />
-        </StaticRouter>
-      </LazyMotion>
+      <StaticRouter location={url}>
+        <AppShell />
+      </StaticRouter>
     </StrictMode>,
     {
       // React splits any boundary bigger than this many bytes out of the shell into a

@@ -1,7 +1,6 @@
-import { m } from 'framer-motion';
 import SEO from '../components/SEO';
 import { useEntrance } from '../hooks/useEntrance';
-import { LEGAL_LAST_UPDATED_LABEL } from '../data/product.js';
+import { REFUND_DAYS, LEGAL_LAST_UPDATED_LABEL } from '../data/product.js';
 
 export default function Terms() {
     const entrance = useEntrance();
@@ -13,7 +12,7 @@ export default function Terms() {
                 description="Read the terms of service governing the download, license, and usage of the Dynamic Notch macOS application."
             />
             <div className="mx-auto max-w-3xl px-6 pt-32 pb-20">
-            <m.div
+            <div
                 {...entrance({ duration: 0.6 })}
             >
                 <h1 className="title-gradient text-4xl font-semibold tracking-[-0.03em] md:text-5xl">Terms of Service</h1>
@@ -38,7 +37,14 @@ export default function Terms() {
                         <li>Remove any copyright or other proprietary notations from the materials.</li>
                     </ul>
 
-                    <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">3. Disclaimer</h2>
+                    <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">3. Refunds</h2>
+                    <p>
+                        If you ask within {REFUND_DAYS} days of buying, you get your money back. Write to us through
+                        the contact page with the email address you used at checkout. Payments and refunds are handled
+                        by LemonSqueezy. This does not take away any rights the law gives you where you live.
+                    </p>
+
+                    <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">4. Disclaimer</h2>
                     <p>
                         All rights reserved. This application and its original content, features, and functionality are 
                         the exclusive property of Aryaan. Unauthorized distribution, reproduction, modification, or 
@@ -53,7 +59,7 @@ export default function Terms() {
                         modified, repackaged, or third-party redistributed copies of the software.
                     </p>
 
-                    <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">4. Limitation of Liability</h2>
+                    <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">5. Limitation of Liability</h2>
                     <p>
                         In no event shall Aryaan or Dynamic Notch be liable for any damages (including, 
                         without limitation, damages for loss of data or profit, or due to business interruption) 
@@ -61,14 +67,14 @@ export default function Terms() {
                         been notified of the possibility of such damage.
                     </p>
 
-                    <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">5. External Data & APIs</h2>
+                    <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">6. External Data & APIs</h2>
                     <p>
                         The application interacts with third-party software (such as Spotify and Apple Music) 
                         and external APIs (for weather data). Use of these features is subject to those 
                         respective services' own terms and privacy policies.
                     </p>
 
-                    <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">6. Termination</h2>
+                    <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">7. Termination</h2>
                     <p>
                         This license shall automatically terminate if you violate any of these restrictions 
                         and may be terminated by the developer at any time. Upon terminating your viewing 
@@ -76,7 +82,7 @@ export default function Terms() {
                         downloaded materials in your possession whether in electronic or printed format.
                     </p>
                 </div>
-            </m.div>
+            </div>
         </div>
         </>
     );

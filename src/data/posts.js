@@ -4,9 +4,43 @@
  *
  * `readTime` is the article's word count at 230 wpm, rounded up. Recount when you
  * edit a post, the previous labels claimed 4 to 6 minutes for 200-word articles.
+ * `path` is only for a guide that lives outside /blog.
  * `dateISO` is what goes in `<time dateTime>`; `date` is only ever displayed.
  */
 export const POSTS = [
+  {
+    id: 'droppy-alternatives',
+    path: '/alternatives/droppy',
+    title: 'Droppy Alternatives for Mac: Simpler, Cheaper and Free Options',
+    date: 'December 23, 2026',
+    dateISO: '2026-12-23',
+    readTime: '5 min read',
+    topics: ['notch', 'product'],
+    excerpt:
+      'Droppy does a lot. If you want less app for less money, here is how it compares with Dynamic Notch and four others.',
+  },
+  {
+    id: 'best-mac-notch-apps',
+    // Lives at its own address, which search engines already know. Listed here as a post.
+    path: '/best-mac-notch-apps',
+    title: 'The Best Mac Notch Apps in 2026: Prices, Trials and Refunds Compared',
+    date: 'December 22, 2026',
+    dateISO: '2026-12-22',
+    readTime: '5 min read',
+    topics: ['notch', 'product'],
+    excerpt:
+      'Eight notch apps side by side, two of them free. What each one costs, how long you can try it, and who it suits.',
+  },
+  {
+    id: 'menu-bar-icons-hidden-behind-notch',
+    title: 'Menu Bar Icons Hidden Behind the Notch? How to Fix It',
+    date: 'December 22, 2026',
+    dateISO: '2026-12-22',
+    readTime: '3 min read',
+    topics: ['notch', 'macos'],
+    excerpt:
+      'Your icons are not broken, they ran out of room. Why macOS leaves them out, and six free ways to get them back.',
+  },
   {
     id: 'founder-journey-first-payout',
     title: 'Behind the Launch: What It Feels Like to Ship a Mac App and Earn Your First Payout',
@@ -29,7 +63,7 @@ export const POSTS = [
   },
   {
     id: 'mac-power-user-hacks',
-    title: '5 Essential macOS Customization Hacks for Power Users in 2026',
+    title: '5 macOS Customisation Hacks for Power Users in 2026',
     date: 'June 12, 2026',
     dateISO: '2026-06-12',
     readTime: '2 min read',
@@ -49,7 +83,7 @@ export const POSTS = [
   },
   {
     id: 'how-to-hide-macbook-notch',
-    title: 'How to Hide the MacBook Notch (and Why You Might Not Want To)',
+    title: 'How to Hide the Notch on a MacBook Air or Pro (5 Ways)',
     date: 'April 19, 2026',
     dateISO: '2026-04-19',
     readTime: '7 min read',
@@ -65,7 +99,7 @@ export const POSTS = [
     readTime: '1 min read',
     topics: ['performance', 'native'],
     excerpt:
-      'Learn how Dynamic Notch runs natively and silently in the background without draining your battery or slowing down your pro apps.',
+      'The memory and processor numbers for version 5.0, how we measured them, and how to check them on your own Mac.',
   },
   {
     id: 'notch-customization',
@@ -75,7 +109,7 @@ export const POSTS = [
     readTime: '1 min read',
     topics: ['notch', 'customization'],
     excerpt:
-      'The notch does not have to look like a black rectangle. Themes, accent colours, module order and what shows on the collapsed bar are all yours to set.',
+      'Seven themes, nine looks for the closed notch, and tabs and widgets you can drag around. What you can change in 5.0 and what you cannot.',
   },
   {
     id: 'minimalist-setup',
@@ -105,9 +139,14 @@ export const POSTS = [
     readTime: '5 min read',
     topics: ['notch', 'product'],
     excerpt:
-      'Apple gave the iPhone cutout timers, playback and live activities. On the Mac the same space was left static. Here is what happens when it is not.',
+      'Most MacBooks have a notch that does nothing when you touch it. Here is what happens when it does.',
   },
 ];
+
+/** Where a post lives. */
+export function postPath(post) {
+  return post.path ?? `/blog/${post.id}`;
+}
 
 /**
  * Posts sharing the most topics with `id`, newest first. Falls back to the most recent

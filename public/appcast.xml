@@ -3,12 +3,12 @@
     <channel>
         <title>DynamicNotch</title>
         <item>
-            <title>5.0</title>
-            <pubDate>Tue, 22 Dec 2026 22:37:15 +0500</pubDate>
-            <sparkle:version>34</sparkle:version>
-            <sparkle:shortVersionString>5.0</sparkle:shortVersionString>
+            <title>5.1</title>
+            <pubDate>Wed, 23 Dec 2026 00:38:46 +0500</pubDate>
+            <sparkle:version>37</sparkle:version>
+            <sparkle:shortVersionString>5.1</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.6</sparkle:minimumSystemVersion>
-            <enclosure url="https://www.dynamicnotch.tech/releases/5.0/dn-5.0-34.dmg" length="8027523" type="application/octet-stream" sparkle:edSignature="mlM85fGfcuPSLEugbaYzXfCZdPzgz47XUp/9AmbDf6bGoT46LWDgc1qCoUEFtnfT+GHkU0MWE8SM+qHfjTnQCA=="/>
+            <enclosure url="https://www.dynamicnotch.tech/releases/5.1/dn-5.1-37.dmg" length="7816115" type="application/octet-stream" sparkle:edSignature="eZ4l7T8vHGapf+QU2xCtEkF+I/7ZQJbB7Qxc1ZWlABxyxZLkt40DBno730cF6f+XQEg70ssaNeSY4MLoNvI3Ag=="/>
         </item>
     </channel>
 </rss>

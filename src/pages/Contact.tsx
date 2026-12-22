@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import { useState } from 'react';
 import SEO from '../components/SEO';
 import { useEntrance } from '../hooks/useEntrance';
@@ -48,7 +47,7 @@ export default function Contact() {
                 description="Questions about Dynamic Notch, a bug to report, or a feature you want in the notch? Write to the developer directly and get a real reply."
             />
             <div className="mx-auto min-h-[70vh] max-w-2xl px-6 pt-32 pb-20">
-                <m.div {...entrance({ duration: 0.8, ease: [0.16, 1, 0.3, 1] })}>
+                <div {...entrance({ duration: 0.8 })}>
                     <h1 className="title-gradient text-center text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
                         Get in touch
                     </h1>
@@ -58,8 +57,8 @@ export default function Contact() {
                     </p>
 
                     {status === "success" ? (
-                        <m.div
-                            {...entrance({ y: 0, scale: 0.98, duration: 1 })}
+                        <div
+                            {...entrance({ y: 0, duration: 1 })}
                             className="rounded-3xl border border-white/[0.07] bg-[var(--color-surface)] p-8 text-center md:p-12"
                         >
                             <h2 className="text-2xl font-semibold tracking-[-0.01em] text-white">
@@ -75,7 +74,7 @@ export default function Contact() {
                             >
                                 Send another message
                             </button>
-                        </m.div>
+                        </div>
                     ) : (
                         <form className="space-y-8" onSubmit={handleSubmit}>
                             {/* Honeypot. `hidden` keeps it out of the layout and out of the
@@ -144,7 +143,7 @@ export default function Contact() {
                             )}
                         </form>
                     )}
-                </m.div>
+                </div>
             </div>
         </>
     );

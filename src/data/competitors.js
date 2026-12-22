@@ -1,30 +1,22 @@
 /**
  * The other apps in the MacBook notch category, and the honest read on each.
  *
- * This exists because the comparison pages, the alternative pages and `llms.txt` all
- * have to say the same thing about a competitor. One rival's price quoted three
- * different ways across three pages is the fastest way to lose the trust that makes a
- * comparison page worth reading at all.
+ * The home page table, the comparison pages, the alternative pages and `llms.txt` all read
+ * from here, so one rival's price can never be quoted three ways on three pages.
  *
  * Rules for anything added here:
  *
- * 1. `priceVerified: true` means the figure was read off the developer's own site or
- *    repository, not off someone else's roundup. Third-party roundups in this niche
- *    are demonstrably unreliable: they were quoting Boring Notch at 5k GitHub stars
- *    when the repository said 10.3k, and MediaMate at $5, $7 and $9.20 simultaneously.
- * 2. Where a price could not be verified at source, say so in `priceNote` and let the
- *    page render the hedge. An approximate figure that admits it is approximate is
- *    fair comment; a confident wrong one is not.
- * 3. `focus` is what the app is genuinely good at, written as though the developer
- *    were reading it. No strawmen. A comparison page that rubbishes everything else
- *    reads as marketing and gets treated as marketing.
- *
- * Re-check the prices when you touch this file and bump COMPARISON_CHECKED.
+ * 1. Every price, trial and refund window was read on the developer's own page or
+ *    repository on COMPARISON_CHECKED, never off someone else's roundup. The evidence is in
+ *    docs/research-2026-12.md. NotchNook's sale price ends on 31 December 2026: re-check it.
+ * 2. `focus` is what the app is genuinely good at, written as though its developer were
+ *    reading it. No strawmen.
+ * 3. "Not stated" is a fine answer. A guess is not.
  */
 
 /** Rendered on the comparison pages so the reader knows how fresh the figures are. */
-export const COMPARISON_CHECKED = '2026-08-16';
-export const COMPARISON_CHECKED_LABEL = '16 August 2026';
+export const COMPARISON_CHECKED = '2026-12-22';
+export const COMPARISON_CHECKED_LABEL = '22 December 2026';
 
 export const COMPETITORS = [
   {
@@ -33,120 +25,163 @@ export const COMPETITORS = [
     self: true,
     url: '/',
     price: '$5.99',
+    amount: '5.99',
+    currency: 'USD',
     priceModel: 'One-time',
-    priceVerified: true,
+    trial: 'No',
+    refund: '3 days',
     openSource: false,
-    builtWith: 'Swift and SwiftUI',
     minMacOS: 'macOS 14.6',
     architecture: 'Apple Silicon',
     focus:
-      'The widest module set of any app here for the lowest paid price: sixteen modules covering ' +
-      'media, a file tray, AirDrop, clipboard history, notes, a timer, calendar events, a colour ' +
-      'picker with WCAG contrast, a camera mirror, weather and the system HUD.',
-    bestFor: 'Replacing several menu bar utilities at once without paying a subscription.',
+      'Sixteen features for $5.99: music with synced lyrics, a lock screen player, a file tray that converts pictures and PDFs, ' +
+      'AirDrop, clipboard history, notes, a timer, calendar editing, a colour picker with contrast, a ' +
+      'camera mirror, weather and volume and brightness.',
+    bestFor: 'Replacing several menu bar utilities at once with one small payment.',
     tradeoff:
-      'Apple Silicon only, and it is not open source. If you are on an Intel MacBook or you will ' +
-      'not run closed-source software, this one is not for you.',
+      'No free trial, Apple Silicon only, and not open source. It has not been tested on the PROLED ' +
+      'MacBook Pro.',
   },
   {
     id: 'boring-notch',
     name: 'Boring Notch',
     url: 'https://github.com/TheBoredTeam/boring.notch',
     price: 'Free',
+    amount: '0',
+    currency: 'USD',
     priceModel: 'Open source',
-    priceVerified: true,
+    trial: 'Free anyway',
+    refund: 'Free',
     openSource: true,
     license: 'GPL-3.0',
-    builtWith: 'Swift',
     minMacOS: 'macOS 14',
     architecture: 'Apple Silicon and Intel',
     focus:
-      'The best-known open-source option, at 10.3k GitHub stars and actively maintained. Music ' +
-      'controls with a visualiser, a file shelf with AirDrop, calendar, and HUD replacements for ' +
-      'volume, brightness and keyboard backlight.',
+      'The best-known open-source option, with 11.6k GitHub stars. Music controls with a visualiser, ' +
+      'a file shelf with AirDrop, a calendar, and its own volume, brightness and keyboard light displays.',
     bestFor: 'Anyone who wants the source, a GPL licence, and no payment at all.',
     tradeoff:
-      'It is a community project, so support is GitHub issues rather than an inbox, and the ' +
-      'module set is narrower than the paid apps.',
+      'It is not notarized by Apple, so macOS warns you the first time and you have to allow it by ' +
+      'hand. The last stable release was November 2025, with test versions since. Support is GitHub ' +
+      'issues.',
+  },
+  {
+    id: 'atoll',
+    name: 'Atoll',
+    url: 'https://github.com/Ebullioscopic/Atoll',
+    price: 'Free',
+    amount: '0',
+    currency: 'USD',
+    priceModel: 'Open source',
+    trial: 'Free anyway',
+    refund: 'Free',
+    openSource: true,
+    license: 'GPL-3.0',
+    minMacOS: 'macOS 14.6',
+    architecture: 'Not stated',
+    focus:
+      'A newer open-source app built on Boring Notch, with 5.5k GitHub stars. Media, live activities, ' +
+      'timers, volume and brightness displays, lock screen features and extensions.',
+    bestFor: 'Free software fans who want timers and lock screen features too.',
+    tradeoff: 'A community project, so help comes from GitHub issues.',
   },
   {
     id: 'notchnook',
     name: 'NotchNook',
-    url: 'https://notchnook.com',
-    price: '~$25',
+    url: 'https://lo.cafe/notchnook',
+    price: '$15 on sale, or $3 a month',
+    amount: '15.00',
+    currency: 'USD',
     priceModel: 'One-time or monthly',
-    priceVerified: false,
     priceNote:
-      'notchnook.com was serving an "under construction" placeholder when this was last ' +
-      'checked, so the figure is what third-party roundups report rather than a price read ' +
-      'off the developer’s own site. Confirm before you buy.',
+      'The $15 Pro price is a sale that ends on 31 December 2026. A smaller Classic version is $10 ' +
+      'once or $2 a month.',
+    trial: '48 hours',
+    refund: '7 days',
     openSource: false,
-    builtWith: 'Native',
-    minMacOS: 'Not stated',
-    architecture: 'Not stated',
+    minMacOS: 'macOS 14.6',
+    architecture: 'Apple Silicon (Classic also runs on Intel)',
     focus:
-      'The app that defined the category and still the most polished implementation, with ' +
-      'drag-and-drop file handling, widgets, notes, calendar and heavy customisation.',
-    bestFor: 'People who want the most refined version of the idea and do not mind paying most for it.',
-    tradeoff:
-      'The most expensive option in the category, and the only one that asks some buyers for a ' +
-      'recurring payment.',
+      'One of the first in the category and the one with the longest feature list: lyrics, calendar, ' +
+      'a tray, clipboard, a teleprompter, a file converter and approvals for AI coding agents.',
+    bestFor: 'People who want the most features, or who use AI coding agents all day.',
+    tradeoff: 'Costs more, and the full feature list needs the Pro version.',
   },
   {
     id: 'alcove',
     name: 'Alcove',
     url: 'https://tryalcove.com',
-    price: '$14.99',
+    price: '$12.99',
+    amount: '12.99',
+    currency: 'USD',
     priceModel: 'One-time',
-    priceVerified: true,
+    trial: '72 hours',
+    refund: '14 days',
     openSource: false,
-    builtWith: 'Native',
-    minMacOS: 'Not stated',
+    minMacOS: 'macOS 15',
     architecture: 'Not stated',
     focus:
-      'The closest thing to Apple’s own Dynamic Island in feel: live activities, fluid state ' +
-      'transitions, swipe gestures, customisable HUDs and lock screen widgets.',
-    bestFor: 'People who care most about the animation and the iPhone-like feel of the thing.',
-    tradeoff: 'Leans presentation over utility, so it carries fewer working modules than the broader apps.',
+      'Closest in spirit to Apple’s own Dynamic Island: live activities, notifications, gestures, ' +
+      'volume and brightness displays and lock screen widgets. One licence covers three devices.',
+    bestFor: 'People who care most about animation and an iPhone feel.',
+    tradeoff: 'Needs macOS 15, and it is more about glancing than about tools like notes or a clipboard.',
   },
   {
-    id: 'mediamate',
-    name: 'MediaMate',
-    url: 'https://wouter01.github.io/MediaMate/',
-    price: '~$7',
-    priceModel: 'One-time, free tier',
-    priceVerified: false,
-    priceNote:
-      'Reported at $5, $7 and $9.20 by different roundups depending on where it is bought. ' +
-      'There is a free version with reduced functionality. Check the developer’s site for ' +
-      'the current figure.',
+    id: 'droppy',
+    name: 'Droppy',
+    url: 'https://getdroppy.app',
+    price: '$9.99',
+    amount: '9.99',
+    currency: 'USD',
+    priceModel: 'One-time',
+    trial: '3 days',
+    refund: '14 days',
     openSource: false,
-    builtWith: 'Native',
-    minMacOS: 'Not stated',
-    architecture: 'Not stated',
+    minMacOS: 'macOS 14',
+    architecture: 'Apple Silicon and Intel',
     focus:
-      'Clean iOS-style indicators for volume, brightness and keyboard backlight, plus a Now ' +
-      'Playing controller. It does one job and does it tidily.',
-    bestFor: 'Replacing the ugly macOS HUD and nothing more.',
-    tradeoff: 'Not a general notch utility. No file tray, clipboard or notes.',
+      'Strongest on files: a tray, links you can share and free iPhone and Android apps, plus lock ' +
+      'screen features and more than 55 free add-ons. One licence covers two Macs.',
+    bestFor: 'People who share files all day, or want their phone joined in.',
+    tradeoff: 'There is a lot in it, so expect to spend time choosing and setting up add-ons.',
   },
   {
     id: 'dynamiclake',
     name: 'DynamicLake',
-    url: 'https://dynamiclake.com',
-    price: '~$15',
+    url: 'https://www.dynamiclake.com',
+    price: '$12.90 or more',
+    amount: '12.90',
+    currency: 'USD',
     priceModel: 'One-time',
-    priceVerified: false,
-    priceNote: 'Reported under $15 by third-party roundups. Not verified at source.',
+    trial: 'Limited free version',
+    refund: '14 days',
     openSource: false,
-    builtWith: 'Native',
+    minMacOS: 'macOS 14',
+    architecture: 'Not stated',
+    focus:
+      'Dynamic Island style presentation with music, calls, message notifications, file drop, timers, ' +
+      'plugins and iPhone Live Activities. One licence covers three devices.',
+    bestFor: 'People who want calls and messages in the notch.',
+    tradeoff: 'You choose what to pay above $12.90, so it starts at about twice the price of this one.',
+  },
+  {
+    id: 'mediamate',
+    name: 'MediaMate',
+    url: 'https://wouter01.gumroad.com/l/mediamate',
+    price: '€6.99 or more',
+    amount: '6.99',
+    currency: 'EUR',
+    priceModel: 'One-time',
+    trial: 'Not stated',
+    refund: '14 days',
+    openSource: false,
     minMacOS: 'Not stated',
     architecture: 'Not stated',
     focus:
-      'A polished paid option focused on Dynamic Island-style presentation, media handling and ' +
-      'drag-and-drop.',
-    bestFor: 'People comparing paid options who want an alternative to NotchNook.',
-    tradeoff: 'Priced near the top of the category without the widest module set.',
+      'Clean iOS-style displays for volume and brightness, plus a Now Playing controller. It does one ' +
+      'job and does it tidily.',
+    bestFor: 'Replacing the macOS volume display and nothing more.',
+    tradeoff: 'Not a general notch app. No file tray, clipboard or notes.',
   },
 ];
 

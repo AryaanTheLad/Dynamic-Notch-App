@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-import { relatedPosts } from '../data/posts.js';
-import { CHECKOUT_URL, PRICE, REQUIREMENTS } from '../data/product.js';
-import { trackCheckout } from '../lib/analytics';
+import { postPath, relatedPosts } from '../data/posts.js';
+import BuyButton from './BuyButton';
+import { PRICE, REFUND_SHORT, REQUIREMENTS } from '../data/product.js';
 
 type ArticleFooterProps = {
     /** Slug of the post being read, so it is excluded from the related list. */
@@ -18,45 +18,29 @@ export default function ArticleFooter({ currentId }: ArticleFooterProps) {
 
     return (
         <footer className="mt-20 border-t border-white/10 pt-12">
-            {/* Product CTA */}
-            <div className="mb-12 rounded-3xl border border-white/[0.07] bg-[var(--color-surface)] p-6 md:p-8">
-                <h2 className="mb-2 text-xl font-semibold tracking-[-0.01em] text-white">
-                    Dynamic Notch turns that notch into a file tray, media remote, clipboard and timer.
-                </h2>
-                <p className="mb-6 text-sm font-light leading-relaxed text-[var(--color-text-secondary)]">
-                    {PRICE.display} once, no subscription. {REQUIREMENTS.minMacOSLabel} on{' '}
-                    {REQUIREMENTS.architecture}.
+            <div className="mb-12 rounded-3xl bg-[var(--color-surface-raised)] p-7 md:p-9">
+                <h2 className="text-2xl font-semibold tracking-[-0.02em]">Your notch could be doing this</h2>
+                <p className="mb-6 mt-3 leading-relaxed text-[var(--color-text-secondary)]">
+                    Live lyrics, a file tray, clipboard history, a calendar and a timer, inside the notch.{' '}
+                    {PRICE.display} once, no subscription. {REFUND_SHORT}. {REQUIREMENTS.minMacOSLabel} on Apple Silicon.
                 </p>
                 <div className="flex flex-wrap items-center gap-3">
-                    <a
-                        href={CHECKOUT_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => trackCheckout('article', {}, e)}
-                        className="inline-flex h-11 items-center justify-center rounded-full bg-white px-6 text-sm font-medium text-black transition-transform duration-300 hover:scale-[1.02] active:scale-95"
-                    >
-                        Buy Dynamic Notch, {PRICE.display}
-                    </a>
-                    <Link
-                        to="/"
-                        className="inline-flex h-11 items-center justify-center rounded-full border border-white/12 bg-white/[0.06] px-6 text-sm font-medium text-white transition-colors hover:border-white/25 hover:bg-white/12"
-                    >
-                        See what it does
-                    </Link>
+                    <BuyButton placement="article" page={`blog/${currentId}`} />
+                    <Link to="/" className="quiet h-12 px-6">See what it does</Link>
                 </div>
             </div>
 
             {/* Related reading */}
             {related.length > 0 && (
                 <div className="mb-12">
-                    <h2 className="mb-6 text-sm font-semibold uppercase tracking-[0.18em] text-white/45">
+                    <h2 className="mb-6 text-xl font-semibold">
                         Keep reading
                     </h2>
                     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5">
                         {related.map((post) => (
                             <Link
                                 key={post.id}
-                                to={`/blog/${post.id}`}
+                                to={postPath(post)}
                                 className="group block rounded-3xl border border-white/[0.07] bg-[var(--color-surface)] p-6 transition-colors hover:border-white/15 hover:bg-[var(--color-surface-raised)]"
                             >
                                 <div className="mb-3 flex items-center gap-3 text-xs text-[var(--color-text-secondary)]">

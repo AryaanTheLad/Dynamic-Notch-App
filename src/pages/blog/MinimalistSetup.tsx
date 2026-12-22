@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import ArticleSEO from '../../components/ArticleSEO';
 import ArticleFooter from '../../components/ArticleFooter';
 import { useEntrance } from '../../hooks/useEntrance';
@@ -14,7 +13,7 @@ export default function MinimalistSetup() {
                 publishDate="2026-02-28"
                 url="https://www.dynamicnotch.tech/blog/minimalist-setup"
             />
-            <m.article
+            <article
                 {...entrance({ duration: 0.6 })}
                 className="prose prose-invert prose-lg max-w-none"
             >
@@ -51,10 +50,10 @@ export default function MinimalistSetup() {
 
                     <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">Aesthetic First</h2>
                     <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                        By deploying the Cinematic Monochrome mode inside Dynamic Notch, your utilitarian pop-ups beautifully blend with the high contrast physical bezels of the MacBook. It isn't just a widget; it's a seamless extension of your high end hardware, completing the ultimate clean desk setup.
+                        With the Monochrome theme in Dynamic Notch, the panel blends with the high contrast physical bezels of the MacBook. It isn't just a widget; it's a seamless extension of your high end hardware, completing the ultimate clean desk setup.
                     </p>
                 </section>
-            </m.article>
+            </article>
             <ArticleFooter currentId="minimalist-setup" />
         </div>
     );

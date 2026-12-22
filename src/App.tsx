@@ -1,7 +1,5 @@
 import { Suspense, lazy, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { LazyMotion } from 'framer-motion';
-import { motionFeatures } from './lib/motion';
 import { trackPageview } from './lib/analytics';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -14,7 +12,12 @@ const BestMacNotchApps = lazy(() => import('./pages/BestMacNotchApps'));
 const DynamicIslandForMac = lazy(() => import('./pages/DynamicIslandForMac'));
 const MacNotchApp = lazy(() => import('./pages/MacNotchApp'));
 const NotchNookAlternative = lazy(() => import('./pages/alternatives/NotchNookAlternative'));
+const DroppyAlternative = lazy(() => import('./pages/alternatives/DroppyAlternative'));
 const BoringNotchAlternative = lazy(() => import('./pages/alternatives/BoringNotchAlternative'));
+const MacLyricsApp = lazy(() => import('./pages/MacLyricsApp'));
+const MacLockScreenMusicPlayer = lazy(() => import('./pages/MacLockScreenMusicPlayer'));
+const BoringNotchVsNotchNookVsAlcove = lazy(() => import('./pages/compare/BoringNotchVsNotchNookVsAlcove'));
+const MenuBarIconsHidden = lazy(() => import('./pages/blog/MenuBarIconsHidden'));
 const Blog = lazy(() => import('./pages/Blog'));
 const WhyDynamicIslandMac = lazy(() => import('./pages/blog/WhyDynamicIslandMac'));
 const BoostProductivity = lazy(() => import('./pages/blog/BoostProductivity'));
@@ -89,7 +92,12 @@ export function AppShell() {
               <Route path="/dynamic-island-for-mac" element={<DynamicIslandForMac />} />
               <Route path="/mac-notch-app" element={<MacNotchApp />} />
               <Route path="/alternatives/notchnook" element={<NotchNookAlternative />} />
+              <Route path="/alternatives/droppy" element={<DroppyAlternative />} />
               <Route path="/alternatives/boring-notch" element={<BoringNotchAlternative />} />
+              <Route path="/mac-lyrics-app" element={<MacLyricsApp />} />
+              <Route path="/mac-lock-screen-music-player" element={<MacLockScreenMusicPlayer />} />
+              <Route path="/compare/boring-notch-vs-notchnook-vs-alcove" element={<BoringNotchVsNotchNookVsAlcove />} />
+              <Route path="/blog/menu-bar-icons-hidden-behind-notch" element={<MenuBarIconsHidden />} />
               <Route path="/blog" element={<Blog />} />
               <Route path="/blog/founder-journey-first-payout" element={<FounderJourney />} />
               <Route path="/blog/native-swift-vs-electron" element={<NativeSwiftApp />} />
@@ -117,11 +125,9 @@ export function AppShell() {
 
 function App() {
   return (
-    <LazyMotion features={motionFeatures} strict>
-      <BrowserRouter>
-        <AppShell />
-      </BrowserRouter>
-    </LazyMotion>
+    <BrowserRouter>
+      <AppShell />
+    </BrowserRouter>
   );
 }
 

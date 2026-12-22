@@ -1,8 +1,8 @@
-import { m } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ArticleSEO from '../../components/ArticleSEO';
 import ArticleFooter from '../../components/ArticleFooter';
 import { useEntrance } from '../../hooks/useEntrance';
+import { PRICE } from '../../data/product.js';
 
 const H2 = 'text-2xl font-semibold mt-12 mb-4 text-white';
 const P = 'text-[var(--color-text-secondary)] leading-relaxed mb-6';
@@ -15,19 +15,19 @@ export default function HowToHideMacbookNotch() {
     return (
         <div className="pt-32 pb-20 px-6 max-w-4xl mx-auto">
             <ArticleSEO
-                title="How to Hide the MacBook Notch (and Why You Might Not Want To)"
-                description="Five ways to hide the MacBook notch, including the built-in macOS setting most people miss, plus the menu bar problem hiding it does not solve."
+                title="How to Hide the Notch on a MacBook Air or Pro (5 Ways)"
+                description="Five ways to hide the MacBook notch on Air and Pro, including the setting built into macOS, and what to do about menu bar icons that vanish behind it."
                 publishDate="2026-04-19"
-                modifiedDate="2026-08-13"
+                modifiedDate="2026-12-22"
                 url="https://www.dynamicnotch.tech/blog/how-to-hide-macbook-notch"
             />
-            <m.article
+            <article
                 {...entrance({ duration: 0.6 })}
                 className="prose prose-invert prose-lg max-w-none"
             >
                 <header className="mb-12">
                     <h1 className="title-gradient mb-4 text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
-                        How to Hide the MacBook Notch (and Why You Might Not Want To)
+                        How to Hide the Notch on a MacBook Air or Pro (5 Ways)
                     </h1>
                     <div className="flex items-center gap-4 text-sm text-[var(--color-text-secondary)]">
                         <span className="font-medium text-white/80">By Aryaan</span>
@@ -43,7 +43,7 @@ export default function HowToHideMacbookNotch() {
                         The short answer: you cannot switch the notch off, because it is a physical cutout
                         in the panel rather than something the software draws. What you can do is make it
                         stop being noticeable, and there are five ways to do that, one of which is built
-                        into macOS and almost nobody knows about.
+                        into macOS.
                     </p>
                     <p className={P}>
                         This guide covers all five, which Macs are affected, and the one problem the notch
@@ -77,7 +77,7 @@ export default function HowToHideMacbookNotch() {
                     <ul className={UL}>
                         <li>Open your <strong>Applications</strong> folder in Finder</li>
                         <li>Right-click the app and choose <strong>Get Info</strong></li>
-                        <li>Tick <strong>Scale to fit below built-in camera</strong></li>
+                        <li>Tick <strong>Scale to fit below built-in camera</strong>, if your Mac shows it for that app</li>
                         <li>Relaunch the app</li>
                     </ul>
                     <p className={P}>
@@ -132,8 +132,7 @@ export default function HowToHideMacbookNotch() {
 
                     <h2 className={H2}>Method 4: Auto-hide the menu bar</h2>
                     <p className={P}>
-                        In <strong>System Settings → Control Centre → Automatically hide and show the menu
-                        bar</strong>, set it to Always. The menu bar disappears until you push the pointer
+                        Open <strong>System Settings</strong> and search for <strong>Automatically hide and show the menu bar</strong>, then set it to Always. It is under Menu Bar on newer versions of macOS and Control Centre on older ones. The menu bar disappears until you push the pointer
                         to the top of the screen.
                     </p>
                     <p className={P}>
@@ -166,7 +165,7 @@ export default function HowToHideMacbookNotch() {
                     <p className={P}>
                         Blacking out the menu bar does nothing for this. Neither does a dark wallpaper.
                         Making the notch invisible makes the symptom less irritating while leaving the cause
-                        exactly where it was. That is why hiding often does not feel like it worked: the
+                        exactly where it was. <Link to="/blog/menu-bar-icons-hidden-behind-notch" className={LINK}>Here is how to get the icons back</Link>. That is why hiding often does not feel like it worked: the
                         annoyance was never really the black rectangle.
                     </p>
 
@@ -180,8 +179,7 @@ export default function HowToHideMacbookNotch() {
                         The area beside the notch is the one part of the display your eye passes over
                         constantly and the one your cursor can reach without aiming. You throw the pointer at
                         the top of the screen and it stops there. On iPhone, Apple took the same cutout and gave
-                        it timers, playback and live activities. On the Mac the equivalent space was left
-                        static, which is the gap we wrote about in{' '}
+                        it timers, playback and live activities. On most MacBooks the same space does nothing when you point at it, which is why we wrote{' '}
                         <Link to="/blog/why-dynamic-island-mac" className={LINK}>
                             Why Your Mac Deserves a Dynamic Island
                         </Link>.
@@ -196,20 +194,14 @@ export default function HowToHideMacbookNotch() {
                         all without leaving the window in front of you.
                     </p>
                     <p className={P}>
-                        It is native Swift, runs at around 45 MB of memory and 0% CPU when idle, and is
-                        signed and notarized by Apple, so it opens without a Gatekeeper detour. The full
-                        numbers are in the{' '}
-                        <Link to="/#specs" className={LINK}>specifications table</Link>, and every release is
-                        listed in the <Link to="/changelog" className={LINK}>changelog</Link>.
-                    </p>
-                    <p className={P}>
-                        It also ships a Hide Notch Mode, so if you try it and decide you preferred the notch
-                        blended after all, you have not lost that option.
+                        It is a native Mac app, notarized by Apple, for {PRICE.display} once. It does not hide the
+                        notch, so if that is still what you want, use one of the methods above. The numbers are in the{' '}
+                        <Link to="/#specs" className={LINK}>details</Link>, and every release is in the{' '}
+                        <Link to="/changelog" className={LINK}>changelog</Link>.
                     </p>
                     <p className={P}>
                         It is not the only app that takes this approach, and depending on what you want it
-                        may not be the right one. Boring Notch is free and open source, NotchNook is the
-                        most polished, and Alcove is closest to Apple&apos;s own animation. All six are set
+                        may not be the right one. Boring Notch is free and open source, NotchNook does the most, and Alcove feels most like an iPhone. All eight are set
                         out side by side, with prices checked at source, in{' '}
                         <Link to="/best-mac-notch-apps" className={LINK}>
                             the best Mac notch apps compared
@@ -236,7 +228,7 @@ export default function HowToHideMacbookNotch() {
                         of your display disappear.
                     </p>
                 </section>
-            </m.article>
+            </article>
             <ArticleFooter currentId="how-to-hide-macbook-notch" />
         </div>
     );

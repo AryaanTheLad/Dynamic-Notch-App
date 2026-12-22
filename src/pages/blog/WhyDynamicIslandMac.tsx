@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import ArticleSEO from '../../components/ArticleSEO';
 import ArticleFooter from '../../components/ArticleFooter';
@@ -17,12 +16,12 @@ export default function WhyDynamicIslandMac() {
         <div className="pt-32 pb-20 px-6 max-w-4xl mx-auto">
             <ArticleSEO
                 title="Why Your Mac Deserves a Dynamic Island"
-                description="Apple gave the iPhone cutout timers, playback and live activities. On the Mac the same space was left static. Here is what happens when it is not."
+                description="Most MacBooks have a notch that does nothing when you touch it. Here is what a Dynamic Island could do with that space, and what Apple does now."
                 publishDate="2026-01-02"
-                modifiedDate="2026-08-13"
+                modifiedDate="2026-12-22"
                 url="https://www.dynamicnotch.tech/blog/why-dynamic-island-mac"
             />
-            <m.article
+            <article
                 {...entrance({ duration: 0.6 })}
                 className="prose prose-invert prose-lg max-w-none"
             >
@@ -40,26 +39,26 @@ export default function WhyDynamicIslandMac() {
                 </header>
 
                 <section>
+                    <p className="mb-8 rounded-2xl bg-[var(--color-surface)] p-5 leading-relaxed">
+                        Updated in December 2026. Apple now sells one MacBook Pro with a Dynamic Island of its own.{' '}
+                        <Link to="/dynamic-island-for-mac" className={LINK}>Here is which Mac has what</Link>.
+                    </p>
                     <h2 className={H2}>The same cutout, two different decisions</h2>
                     <p className={P}>
                         Apple put a camera housing into the top of two products and then did completely
                         different things with the space around it. On iPhone it became the Dynamic Island:
                         timers, playback, live activities and AirDrop progress: a small, permanent surface for
-                        the thing you are currently doing. On the Mac, the identical cutout was left as a
-                        gap in the menu bar and nothing else.
+                        the thing you are currently doing. On every MacBook with a notch before November 2026, the same cutout was left as a gap in the menu bar.
                     </p>
                     <p className={P}>
                         That asymmetry is the whole argument. The hardware made the same trade on both
-                        machines. Only one of them got anything back for it.
+                        machines. For years, only one of them got anything back for it.
                     </p>
 
                     <h2 className={H2}>Why that specific space is worth something</h2>
                     <p className={P}>
                         The top edge of the screen has a property the rest of the display does not: it is
-                        the one place your cursor can reach without aiming. Throw the pointer upward and it
-                        stops at the edge, every time. It is the same reason the menu bar has lived there
-                        since 1984, infinite height in Fitts&apos; law terms, so you can hit it at speed
-                        without looking.
+                        the one place your cursor can reach without aiming. Throw the pointer upward and it stops at the edge, every time. That is also why the menu bar works so well up there.
                     </p>
                     <p className={P}>
                         It is also directly in your line of sight while you work. Anything parked there is
@@ -97,11 +96,10 @@ export default function WhyDynamicIslandMac() {
                     <p className={P}>
                         Move the pointer to the notch and it expands. Click to open it properly, or drag a
                         file straight onto it to drop that file into the tray. Drag back out when you want
-                        it somewhere else: Finder, a message, an AirDrop sheet. There is no window to
-                        manage and no keyboard shortcut to memorise.
+                        it somewhere else: Finder, a message, an AirDrop sheet. There is no window to manage.
                     </p>
                     <p className={P}>
-                        It runs as a background process: {PERFORMANCE.ram} of memory,{' '}
+                        It runs quietly in the background: {PERFORMANCE.ram} of memory,{' '}
                         {PERFORMANCE.idleCpu} CPU while idle and {PERFORMANCE.activeCpu} with the notch
                         expanded. It needs {REQUIREMENTS.minMacOSLabel} on{' '}
                         {REQUIREMENTS.architecture}, and it is signed and notarized by Apple, so it opens
@@ -111,10 +109,9 @@ export default function WhyDynamicIslandMac() {
 
                     <h2 className={H2}>Hiding it is still an option</h2>
                     <p className={P}>
-                        Worth saying plainly: this is not an argument that the notch is beautiful. It is an
-                        argument that a cutout you have already paid for in screen design should return
-                        something. If you try it and decide you preferred a clean black strip, Hide Notch
-                        Mode is built in, so you are not choosing between the two forever.
+                        This is not an argument that the notch is beautiful. You have already paid for it, so it may as
+                        well do something. If you would rather not see it, the guide above has five ways to hide it,
+                        and none of them needs our app.
                     </p>
                     <p className={P}>
                         Dynamic Notch is {PRICE.display} once, with no subscription.{' '}
@@ -133,7 +130,7 @@ export default function WhyDynamicIslandMac() {
                         .
                     </p>
                 </section>
-            </m.article>
+            </article>
             <ArticleFooter currentId="why-dynamic-island-mac" />
         </div>
     );

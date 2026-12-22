@@ -1,5 +1,4 @@
 import { Link, useLocation } from 'react-router-dom';
-import { useReducedMotion } from 'framer-motion';
 import type { ComponentProps } from 'react';
 
 type HomeLinkProps = Omit<ComponentProps<typeof Link>, 'to'>;
@@ -11,7 +10,6 @@ type HomeLinkProps = Omit<ComponentProps<typeof Link>, 'to'>;
  */
 export default function HomeLink({ children, onClick, ...props }: HomeLinkProps) {
     const { pathname } = useLocation();
-    const shouldReduceMotion = useReducedMotion();
 
     return (
         <Link
@@ -22,7 +20,8 @@ export default function HomeLink({ children, onClick, ...props }: HomeLinkProps)
                 if (pathname !== '/' || event.defaultPrevented) return;
 
                 event.preventDefault();
-                window.scrollTo({ top: 0, behavior: shouldReduceMotion ? 'auto' : 'smooth' });
+                const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
             }}
         >
             {children}

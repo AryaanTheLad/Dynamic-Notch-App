@@ -1,12 +1,11 @@
 @import "tailwindcss";
 
 /**
- * Inter, self-hosted. One variable file covers 300 to 700, which is every weight this site
- * uses (light / normal / medium / semibold / bold), so it replaces the two render-blocking
- * round trips to fonts.googleapis.com + fonts.gstatic.com with a single same-origin fetch
- * that is preloaded in index.html.
+ * The page is a Mac at dusk: system font, a real wallpaper, and a notch that works.
  *
- * Latin subset only, the site is English-only. Source: Google Fonts Inter v20.
+ * Every visitor who can buy this app is on a Mac, so the page uses the font macOS already
+ * has and they download none. Inter is only the fallback for everyone else, which is why
+ * it is no longer preloaded. Latin subset, source: Google Fonts Inter v20.
  */
 @font-face {
   font-family: 'Inter';
@@ -20,26 +19,37 @@
 }
 
 @theme {
-  /* Near-black rather than pure black, so surfaces above it can actually read as
-     surfaces instead of floating outlines. */
-  --color-bg-base: #050507;
+  /* Night, once the wallpaper has scrolled away. */
+  --color-bg-base: #0E0B1A;
   --color-text-primary: #FFFFFF;
-  --color-text-secondary: #A8A8B3;
+  --color-text-secondary: #BDB6D1;
 
-  /* One accent, three jobs: line, fill, glow. */
-  --color-accent: #6366F1;
-  --color-accent-hover: #4F46E5;
-  --color-accent-soft: #A5B4FC;
+  /* The low sun. Reserved for buying, so it always means the same thing. */
+  --color-sun: #FFD9A8;
+  --color-sun-bright: #FFE7C7;
 
-  /* Surface ramp. Every panel on the page picks one of these, no ad-hoc rgba. */
-  --color-surface: #0C0C11;
-  --color-surface-raised: #13131A;
-  --color-border: #22222B;
+  /* Buddy's colour. Links and small marks. */
+  --color-accent: #7C7FF2;
+  --color-accent-soft: #C3C0FF;
 
-  --font-sans: 'Inter', system-ui, sans-serif;
+  --color-surface: #171328;
+  --color-surface-raised: #201B36;
+  --color-border: #322B4F;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', system-ui, sans-serif;
+}
+
+:root {
+  --spring-open: linear(0, 0.013 1.6%, 0.055 3.5%, 0.216 7.8%, 0.611 16.4%, 0.79 21%, 0.925 26%, 1.012 31.5%, 1.045 36.5%, 1.053 42%, 1.04 50%, 1.008 66%, 0.999 80%, 1);
+  --spring-close: cubic-bezier(0.32, 0.72, 0, 1);
+  /* The notch theme picked further down the page repaints this. */
+  --tint: #C7E6FF;
+  --wash: rgba(158, 204, 255, 0.10);
 }
 
 @layer base {
+  html { scroll-padding-top: 5rem; background: var(--color-bg-base); }
+
   body {
     background-color: var(--color-bg-base);
     color: var(--color-text-primary);
@@ -48,111 +58,212 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
-  /* Display type wants tighter tracking than body copy at every size. */
-  h1, h2, h3 {
-    text-wrap: balance;
-  }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
 
-  p {
-    text-wrap: pretty;
-  }
-
-  /* The fixed navbar is 64px; anchor targets must clear it. */
-  :target {
-    scroll-margin-top: 6rem;
-  }
+  :focus-visible { outline: 2px solid var(--color-sun); outline-offset: 3px; }
+  button { cursor: pointer; }
 }
 
-/* ---------------------------------------------------------------------------
-   The notch as a structural mark.
+/* ---------- Buying ------------------------------------------------------ */
 
-   The product is a rectangle with two rounded bottom corners hanging off the top
-   edge of the screen. That silhouette is the brand: `.notch-tab` is that shape,
-   and `.notch-spill` is the light it throws downward over whatever sits below.
-   --------------------------------------------------------------------------- */
+.buy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border-radius: 999px;
+  background: var(--color-sun);
+  color: #2A1631;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 12px 32px -14px rgba(255, 190, 130, 0.75);
+  transition: background-color 0.2s, transform 0.25s var(--spring-close);
+}
+.buy:hover { background: var(--color-sun-bright); transform: translateY(-1px); }
+.buy:active { transform: scale(0.98); }
 
-.notch-tab {
-  border-bottom-left-radius: 1rem;
-  border-bottom-right-radius: 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-top: 0;
-  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.035));
-  box-shadow: 0 14px 34px -14px rgba(99, 102, 241, 0.65);
+.quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-weight: 500;
+  color: #fff;
+  transition: background-color 0.2s;
+}
+.quiet:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* ---------- Menu bar ---------------------------------------------------- */
+
+.menubar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(20, 15, 38, 0.72);
+  backdrop-filter: blur(20px) saturate(160%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.menubar[data-solid]::before { opacity: 1; }
+
+/* The open notch covers menus on a narrow screen, so they step aside instead of being cut. */
+@media (max-width: 1320px) {
+  .menubar:has(.notch[data-open]) .menus { visibility: hidden; }
+}
+@media (max-width: 1100px) {
+  .menubar:has(.notch[data-open]) .asides { visibility: hidden; }
+}
+/* Too narrow for both: the open notch has a Buy page of its own. */
+@media (max-width: 599px) {
+  .menubar:has(.notch[data-open]) :is(nav, .menubar-buy) { visibility: hidden; }
 }
 
-.notch-spill {
+/* ---------- The working notch ------------------------------------------- */
+
+.notch {
+  --w: 263px;
+  --h: 32px;
+  --r: 14px;
+  --s: 6px;
   position: relative;
-  isolation: isolate;
+  width: min(var(--w), 100vw - 24px);
+  height: var(--h);
+  border-radius: 0 0 var(--r) var(--r);
+  background: #000;
+  color: #fff;
+  transition: width 0.42s var(--spring-close), height 0.42s var(--spring-close),
+    border-radius 0.42s var(--spring-close);
+}
+.notch::before,
+.notch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: var(--s);
+  height: var(--s);
+  background: radial-gradient(circle at 0 100%, transparent calc(var(--s) - 0.5px), #000 var(--s));
+}
+.notch::before { right: 100%; }
+.notch::after { left: 100%; transform: scaleX(-1); }
+
+.notch[data-open] {
+  --w: 520px;
+  --h: 220px;
+  --r: 28px;
+  --s: 12px;
+  background: linear-gradient(#000 0 32px, rgba(0, 0, 0, 0.93) 45%, rgba(8, 5, 20, 0.68)), var(--wash);
+  backdrop-filter: blur(28px) saturate(170%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.12), 0 30px 60px -30px rgba(10, 4, 30, 0.7);
+  transition: width 0.6s var(--spring-open), height 0.6s var(--spring-open),
+    border-radius 0.4s var(--spring-close);
+}
+@media (hover: hover) {
+  .notch:not([data-open]):hover { --w: 273px; --h: 37px; }
+}
+@media (max-width: 767px) {
+  .notch:not([data-open]) { --w: 128px; }
+  .notch[data-open] { --h: 236px; }
+}
+@media (min-width: 768px) and (max-width: 859px) {
+  .notch:not([data-open]), .notch:not([data-open]):hover { --w: 180px; }
+}
+/* On a tablet it narrows, so it never reaches the Buy button in the menu bar. */
+@media (min-width: 600px) and (max-width: 859px) {
+  .notch[data-open] { --w: min(520px, 100vw - 190px); }
 }
 
-.notch-spill::before {
+.notch-page { animation: page-in 0.38s var(--spring-close) both; }
+@keyframes page-in { from { opacity: 0; filter: blur(8px); transform: scale(0.97); } }
+[data-first] .notch-page { animation: none; }
+
+.notch-tabs {
+  background: rgba(20, 14, 36, 0.5);
+  backdrop-filter: blur(24px) saturate(170%);
+  box-shadow: inset 0 0 0 0.5px rgba(255, 255, 255, 0.16);
+}
+
+.cell { background: rgba(255, 255, 255, 0.11); border-radius: 10px; transition: background-color 0.18s; }
+button.cell:hover { background: rgba(255, 255, 255, 0.19); }
+
+.wave i {
+  display: block;
+  width: 2px;
+  height: 13px;
+  border-radius: 1px;
+  background: currentColor;
+  transform: scaleY(0.18);
+  animation: wave var(--d) ease-in-out infinite alternate;
+}
+.wave[data-paused] i { animation-play-state: paused; }
+@keyframes wave { to { transform: scaleY(var(--m)); } }
+
+.lyrics { mask-image: linear-gradient(transparent, #000 26%, #000 66%, transparent); }
+.lyrics p { transition: opacity 0.45s, filter 0.45s; opacity: 0.42; filter: blur(0.6px); }
+.lyrics p[data-now] { opacity: 1; filter: none; }
+
+/* ---------- Dusk -------------------------------------------------------- */
+
+/* The horizon always meets the foot of the open notch, whatever the width, so the
+   headline sits on the dark hills where white text is easy to read. */
+.dusk { --iw: max(100vw, 1180px); position: absolute; inset: 0; overflow: hidden; z-index: -1; }
+.dusk img {
+  position: absolute;
+  left: 50%;
+  top: calc(274px - var(--iw) * 0.3375);
+  width: var(--iw);
+  max-width: none;
+  height: calc(var(--iw) * 0.625);
+  transform: translateX(-50%);
+}
+.dusk::before { content: ''; position: absolute; inset: 0; background: #191B4C; }
+.dusk::after {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  top: 0;
-  height: 30rem;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(44% 100% at 50% -12%, rgba(99, 102, 241, 0.22), transparent 68%),
-    radial-gradient(16% 62% at 50% -4%, rgba(165, 180, 252, 0.14), transparent 72%);
+  bottom: 0;
+  top: calc(274px + var(--iw) * 0.12);
+  background: linear-gradient(transparent, #15122F calc(var(--iw) * 0.16), var(--color-bg-base) 88%);
 }
-
-/* Same light, thrown from the top-left, for the hero where the notch sits high. */
-.notch-spill-hero::before {
-  height: 44rem;
-  background:
-    radial-gradient(38% 78% at 50% -6%, rgba(99, 102, 241, 0.26), transparent 66%),
-    radial-gradient(14% 46% at 50% -2%, rgba(199, 210, 254, 0.16), transparent 70%);
-}
-
-/* A device-ish frame for real product captures: hairline, inner lift, no drama. */
-.screen {
-  background: #08080B;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
-    0 24px 60px -30px rgba(0, 0, 0, 0.9);
-}
-
-/* Used by the H1 on /privacy, /terms and /contact, and by display headings.
-   Mirrors the hero heading's `from-white to-white/60` + `bg-clip-text` treatment. */
-.title-gradient {
-  background-image: linear-gradient(to bottom, #ffffff, rgba(255, 255, 255, 0.6));
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
-}
-
-/* Glassmorphism utility */
-.glass {
-  background: rgba(12, 12, 17, 0.66);
-  backdrop-filter: blur(14px) saturate(150%);
-  -webkit-backdrop-filter: blur(14px) saturate(150%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-/* On phones the hero video sits directly under the fixed navbar and showed through the
-   translucent panel. Below the md breakpoint the bar is opaque. */
 @media (max-width: 767px) {
-  .glass {
-    background: #08080B;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
+  .dusk img { left: 38%; top: calc(288px - var(--iw) * 0.3375); }
 }
 
-/* Belt and braces for anything animated in CSS rather than through framer-motion,
-   which is gated on useReducedMotion() in src/hooks/useEntrance.ts. */
+/* A product capture. The wallpaper is part of the picture, so it needs no frame. */
+.shot { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 40px 80px -40px rgba(0, 0, 0, 0.8); }
+
+.compare input[type='range'] { appearance: none; background: none; cursor: ew-resize; }
+.compare input[type='range']::-webkit-slider-thumb { appearance: none; width: 44px; height: 100vh; }
+.compare input[type='range']::-moz-range-thumb { width: 44px; height: 100vh; opacity: 0; border: 0; }
+.compare:focus-within .grip { outline: 2px solid var(--color-sun); outline-offset: 3px; }
+
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+
+/* Headings on the long-form pages. */
+.title-gradient { color: #fff; }
+
+/* ---------- Motion ------------------------------------------------------ */
+
+[data-enter] { animation: enter 0.5s var(--spring-close) both; }
+@keyframes enter { from { opacity: 0; transform: translateY(14px); } }
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .wave i { animation: none; transform: scaleY(0.6); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .notch[data-open], .notch-tabs, .menubar::before { background: #0A0714; backdrop-filter: none; }
 }

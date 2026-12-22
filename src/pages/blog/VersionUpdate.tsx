@@ -1,7 +1,7 @@
-import { m } from 'framer-motion';
 import ArticleSEO from '../../components/ArticleSEO';
 import ArticleFooter from '../../components/ArticleFooter';
 import { useEntrance } from '../../hooks/useEntrance';
+import { Link } from 'react-router-dom';
 
 export default function VersionUpdate() {
     const entrance = useEntrance();
@@ -14,7 +14,7 @@ export default function VersionUpdate() {
                 publishDate="2026-05-23"
                 url="https://www.dynamicnotch.tech/blog/versionUpdate"
             />
-            <m.article
+            <article
                 {...entrance({ duration: 0.6 })}
                 className="prose prose-invert prose-lg max-w-none"
             >
@@ -32,6 +32,10 @@ export default function VersionUpdate() {
                 </header>
 
                 <section>
+                    <p className="mb-8 rounded-2xl bg-[var(--color-surface)] p-5 leading-relaxed">
+                        This post is about an older version. The newest one is 5.0, and{' '}
+                        <Link to="/changelog" className="underline underline-offset-4">the changelog</Link> lists what is in it.
+                    </p>
                     <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
                         We are thrilled to announce a significant update to Dynamic Notch. Our focus has always been on creating a seamless and native feeling experience for macOS users. With this latest release, we are taking a huge step forward in achieving that goal by introducing highly requested features and making substantial under the hood improvements.
                     </p>
@@ -43,15 +47,15 @@ export default function VersionUpdate() {
 
                     <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">Squashing Bugs and Improving Stability</h2>
                     <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                        We heard your feedback regarding occasional hiccups and visual glitches. Our team has rigorously tested the application and fixed numerous bug errors that were affecting the user experience. You will notice that transitions are smoother and edge cases where the notch would behave unpredictably have been completely resolved. The application now feels incredibly stable even during intense system loads.
+                        We heard your feedback regarding occasional hiccups and visual glitches. This version fixes the ones we could find, and the animations are smoother.
                     </p>
 
                     <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">Peak Optimization</h2>
                     <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                        Performance is everything. We have made the app significantly more optimized to ensure it uses the absolute minimum amount of your CPU and RAM. The animations are faster, the memory footprint is smaller, and the overall responsiveness has been dramatically improved. You get all the visual flair and utility of the Dynamic Notch with zero compromises on your MacBook performance.
+                        Performance is everything. We have made the app significantly more optimized to ensure it uses the absolute minimum amount of your CPU and RAM. The animations are faster, the memory footprint is smaller, and the overall responsiveness has been dramatically improved. 
                     </p>
                 </section>
-            </m.article>
+            </article>
             <ArticleFooter currentId="versionUpdate" />
         </div>
     );

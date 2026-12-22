@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import SEO from '../components/SEO';
 import { useEntrance } from '../hooks/useEntrance';
 import { LEGAL_LAST_UPDATED_LABEL } from '../data/product.js';
@@ -13,7 +12,7 @@ export default function Privacy() {
                 description="What Dynamic Notch reads, what it stores and when it goes online. Notes, clipboard history, files, calendar events and the camera are never sent to us."
             />
             <div className="mx-auto max-w-3xl px-6 pt-32 pb-20">
-            <m.div
+            <div
                 {...entrance({ duration: 0.6 })}
             >
                 <h1 className="title-gradient text-4xl font-semibold tracking-[-0.03em] md:text-5xl">Privacy Policy</h1>
@@ -38,7 +37,7 @@ export default function Privacy() {
                         </li>
                         <li>
                             <strong className="text-white">Calendar events.</strong> Read through
-                            Apple&apos;s EventKit only if you switch the events module on and grant
+                            Apple&apos;s EventKit only if you switch the calendar on and grant
                             access. Titles and times are displayed in the notch and never sent to us. Events
                             and reminders you add or change are saved in Apple Calendar and Reminders.
                         </li>
@@ -106,7 +105,7 @@ export default function Privacy() {
 
                     <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">4. Permissions</h2>
                     <p>
-                        Every permission is tied to a module, and a module you leave switched off never
+                        Every permission belongs to one feature, and a feature you leave switched off never
                         asks for one. Location is for weather, calendar and reminders access is for
                         events, the camera is for the mirror, and control of Spotify, Music or Notes
                         is for playback and for keeping your notes in sync if you connect them. You can revoke any of them in System Settings at any
@@ -133,7 +132,7 @@ export default function Privacy() {
                         go straight to the developer through the contact page.
                     </p>
                 </div>
-            </m.div>
+            </div>
         </div>
         </>
     );

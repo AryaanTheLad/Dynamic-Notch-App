@@ -1,33 +1,31 @@
-import { lazy, Suspense } from 'react';
-import Hero from '../components/Hero';
 import SEO from '../components/SEO';
-import { PRICE } from '../data/product.js';
-
-const Features = lazy(() => import('../components/Features'));
-const NotchDrop = lazy(() => import('../components/NotchDrop'));
-const Pricing = lazy(() => import('../components/Pricing'));
-const FirstLaunch = lazy(() => import('../components/FirstLaunch'));
-const Specs = lazy(() => import('../components/Specs'));
-const FAQ = lazy(() => import('../components/FAQ'));
-const MoreFromCreator = lazy(() => import('../components/MoreFromCreator'));
+import MobileBar from '../components/MobileBar';
+import MoreFromCreator from '../components/MoreFromCreator';
+import { ApplesOwn, BeforeYouBuy } from '../components/home/Decide';
+import Explorer from '../components/home/Explorer';
+import Faq from '../components/home/Faq';
+import Film from '../components/home/Film';
+import Hero from '../components/home/Hero';
+import Pricing from '../components/home/Pricing';
+import Themes from '../components/home/Themes';
+import WhatsNew from '../components/home/WhatsNew';
+import { HOME_META } from '../data/product.js';
 
 export default function Home() {
   return (
     <>
-      <SEO
-        title="Dynamic Notch: Turn the MacBook Notch Into a Dynamic Island"
-        description={`Dynamic Notch is a native macOS app that turns the MacBook notch into a control centre: file tray, media controls, clipboard history, notes, timer, calendar, colour picker and weather. ${PRICE.display} once, no subscription.`}
-      />
+      <SEO title={HOME_META.title} description={HOME_META.description} />
       <Hero />
-      <Suspense fallback={null}>
-        <Features />
-        <NotchDrop />
-        <Pricing />
-        <FirstLaunch />
-        <Specs />
-        <FAQ />
-        <MoreFromCreator />
-      </Suspense>
+      <Film />
+      <WhatsNew />
+      <Explorer />
+      <Themes />
+      <ApplesOwn />
+      <BeforeYouBuy />
+      <Pricing />
+      <Faq />
+      <MoreFromCreator />
+      <MobileBar />
     </>
   );
 }

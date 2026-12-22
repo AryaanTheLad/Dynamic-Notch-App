@@ -1,7 +1,9 @@
-import { m } from 'framer-motion';
 import ArticleSEO from '../../components/ArticleSEO';
 import ArticleFooter from '../../components/ArticleFooter';
 import { useEntrance } from '../../hooks/useEntrance';
+import { Link } from 'react-router-dom';
+import { H2, P, UL, LINK } from '../../components/prose';
+import { PERFORMANCE } from '../../data/product.js';
 
 export default function BatteryEfficiency() {
     const entrance = useEntrance();
@@ -10,11 +12,11 @@ export default function BatteryEfficiency() {
         <div className="pt-32 pb-20 px-6 max-w-4xl mx-auto">
             <ArticleSEO 
                 title="Does Dynamic Notch Affect Your MacBook Battery Life?"
-                description="Learn how Dynamic Notch runs natively and silently in the background without draining your battery or slowing down your pro apps."
+                description="The memory and processor numbers for Dynamic Notch 5.0, how we measured them, and how to check them on your own Mac."
                 publishDate="2026-03-20"
                 url="https://www.dynamicnotch.tech/blog/battery-efficiency"
             />
-            <m.article
+            <article
                 {...entrance({ duration: 0.6 })}
                 className="prose prose-invert prose-lg max-w-none"
             >
@@ -32,29 +34,33 @@ export default function BatteryEfficiency() {
                 </header>
 
                 <section>
-                    <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">The Under-the-Hood Reality</h2>
-                    <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                        One of the most common concerns about adding always on aesthetic utilities to macOS is battery drain. For good reason, many third-party widgets are poorly optimized Electron apps that hijack your CPU cycles and slash battery life by hours.
+                    <p className={P}>
+                        Any app that runs all day should have to answer this. Here are the numbers for version 5.0, measured on a 13 inch MacBook Air with M2.
                     </p>
-
-                    <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">Native Swift Architecture</h2>
-                    <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                        Dynamic Notch is built differently. It isn’t a web app wrapped in a desktop shell. It is a fully native program written primarily in Swift, utilizing Apple's proprietary frameworks designed specifically for Apple Silicon (M2, M3, M4, M5).
-                    </p>
-
-                    <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">The Numbers</h2>
-                    <ul className="list-disc pl-6 text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-6">
-                        <li><strong>Idle CPU Usage:</strong> Typically hovering around <strong>0.01% to 0.1%</strong> when the notch is actively animating. Bumps to 2-3% once it's expanded and then goes back to default instantly. Transparency is key.</li>
-                        <li><strong>RAM Footprint:</strong> Insignificant enough that you'll forget it's there. The numbers? Less than 45 mb of ram during max stress testing.</li>
-                        <li><strong>Battery Impact:</strong> Entirely negligible. Across standard 10-12 hour workdays, Dynamic Notch consumes less battery than leaving a single static tab open in Google Chrome.</li>
+                    <h2 className={H2}>The numbers</h2>
+                    <ul className={UL}>
+                        <li><strong className="text-white">Memory, closed:</strong> {PERFORMANCE.ram}</li>
+                        <li><strong className="text-white">Memory, open with music:</strong> {PERFORMANCE.ramOpen}</li>
+                        <li><strong className="text-white">Processor, resting:</strong> {PERFORMANCE.idleCpu}</li>
+                        <li><strong className="text-white">Processor, open:</strong> {PERFORMANCE.activeCpu}</li>
                     </ul>
-
-                    <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">Silent Operation</h2>
-                    <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                        Because it runs so efficiently, the app never triggers your Mac's fans or causes thermal throttling. It respects the premium hardware you run it on, ensuring that you get the aesthetic and functional benefits of a Dynamic Island without paying a tax on performance or battery life.
+                    <p className={P}>
+                        Memory can jump well above that for a moment when you switch pages, then it settles again. An older version of this post quoted lower figures. These are the ones to trust.
+                    </p>
+                    <h2 className={H2}>What about battery life?</h2>
+                    <p className={P}>
+                        We have not measured battery hours, so we will not promise you a number. What we can say is that an app resting at {PERFORMANCE.idleCpu} of the processor is doing very little.
+                    </p>
+                    <h2 className={H2}>Why it is light</h2>
+                    <p className={P}>
+                        It is written in Swift and SwiftUI, the tools Apple makes for Mac apps. There is no web browser hidden inside. The camera is on only while the mirror is open, and any part you switch off stops working in the background.
+                    </p>
+                    <h2 className={H2}>Check it yourself</h2>
+                    <p className={P}>
+                        Open Activity Monitor, which comes with every Mac, and search for Dynamic Notch. The CPU tab shows the processor, the Memory tab shows memory, and the Energy tab shows its effect on power. If your numbers look much worse than ours, <Link to="/contact" className={LINK}>tell us</Link>, because that is a bug.
                     </p>
                 </section>
-            </m.article>
+            </article>
             <ArticleFooter currentId="battery-efficiency" />
         </div>
     );

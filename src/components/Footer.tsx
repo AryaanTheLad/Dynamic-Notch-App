@@ -1,110 +1,96 @@
-import { m } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import Buddy from './Buddy';
+import BuyButton from './BuyButton';
 import HomeLink from './HomeLink';
-import { useEntrance } from '../hooks/useEntrance';
-import { CHECKOUT_URL, COPYRIGHT_YEAR, PRICE, REFUND_POLICY, REQUIREMENTS, SOCIAL } from '../data/product.js';
-import { trackCheckout } from '../lib/analytics';
+import { COPYRIGHT_YEAR, PRICE, REFUND_POLICY, REQUIREMENTS, SOCIAL } from '../data/product.js';
 
-/** py-3 on a 20px line box clears the 44×44pt minimum tap target on mobile. */
-const footerLink = 'inline-flex items-center py-3 hover:text-white transition-colors';
+const link = 'inline-flex min-h-11 items-center hover:text-white md:min-h-9';
+
+/**
+ * The guides are linked from every page. They are the way in from search, and a link in
+ * the footer is what gets them crawled and passes the home page's weight on to them.
+ */
+const GROUPS: { title: string; links: [string, string][] }[] = [
+  {
+    title: 'Compare',
+    links: [
+      ['/best-mac-notch-apps', 'Best Mac notch apps'],
+      ['/compare/boring-notch-vs-notchnook-vs-alcove', 'Boring Notch vs NotchNook vs Alcove'],
+      ['/alternatives/notchnook', 'NotchNook alternatives'],
+      ['/alternatives/boring-notch', 'Boring Notch alternatives'],
+      ['/alternatives/droppy', 'Droppy alternatives'],
+    ],
+  },
+  {
+    title: 'Guides',
+    links: [
+      ['/dynamic-island-for-mac', 'Dynamic Island for Mac'],
+      ['/mac-notch-app', 'What is a notch app?'],
+      ['/mac-lyrics-app', 'Synced lyrics on a Mac'],
+      ['/mac-lock-screen-music-player', 'Music on the lock screen'],
+      ['/blog/menu-bar-icons-hidden-behind-notch', 'Icons hidden by the notch'],
+      ['/blog/how-to-hide-macbook-notch', 'How to hide the notch'],
+    ],
+  },
+  {
+    title: 'Dynamic Notch',
+    links: [
+      ['/changelog', 'Changelog'],
+      ['/blog', 'All guides'],
+      ['/contact', 'Contact'],
+      ['/privacy', 'Privacy'],
+      ['/terms', 'Terms'],
+    ],
+  },
+];
+
+function Outside({ href, label, children }: { href: string; label: string; children: ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={link}>
+      {children}
+    </a>
+  );
+}
 
 export default function Footer() {
-    const entrance = useEntrance();
+  const { pathname } = useLocation();
 
-    return (
-        <footer className="relative overflow-hidden border-t border-white/5 pt-20 pb-10 md:pt-28">
-            {/* Background Glow */}
-            <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[var(--color-accent)] opacity-[0.03] blur-[100px] rounded-[100%] pointer-events-none" />
+  return (
+    <footer className="mt-10 bg-[#0A0714] px-5 pb-24 pt-16 md:px-6 md:pb-10 md:pt-24">
+      <div className="mx-auto max-w-5xl">
+        <div className="flex flex-col items-center text-center">
+          <Buddy className="w-44" />
+          <h2 className="mt-8 text-[2.1rem] font-semibold leading-[1.06] tracking-[-0.035em] md:text-[3.25rem]">
+            Give your notch a job
+          </h2>
+          <BuyButton placement="footer" page={pathname.slice(1)} size="lg" className="mt-8" />
+          <p className="mt-5 max-w-md text-sm leading-relaxed text-[var(--color-text-secondary)]">
+            {PRICE.display} once. {REQUIREMENTS.minMacOSLabel}, {REQUIREMENTS.architecture}. {REFUND_POLICY}
+          </p>
+        </div>
 
-            <div className="max-w-4xl mx-auto px-6 text-center z-10 relative">
-                <m.div {...entrance({ y: 30, duration: 0.8, inView: true })} className="mb-20">
-                    <h2 className="mb-8 text-[2rem] font-semibold tracking-[-0.03em] text-white md:text-[2.75rem]">
-                        {PRICE.display}. Once. No subscription.
-                    </h2>
-                    <a
-                        href={CHECKOUT_URL}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => trackCheckout('footer', {}, e)}
-                        className="h-14 px-10 rounded-full bg-white text-black font-medium text-lg hover:scale-105 active:scale-95 transition-all duration-300 shadow-[0_0_40px_rgba(255,255,255,0.15)] hover:shadow-[0_0_50px_rgba(255,255,255,0.25)] inline-flex items-center justify-center"
-                    >
-                        Buy Dynamic Notch, {PRICE.display}
-                    </a>
+        <div className="mt-20 grid gap-10 border-t border-white/10 pt-12 sm:grid-cols-3">
+          {GROUPS.map((group) => (
+            <nav key={group.title} aria-label={group.title}>
+              <h2 className="mb-2 font-semibold">{group.title}</h2>
+              <ul className="text-[15px] text-[var(--color-text-secondary)]">
+                {group.links.map(([to, label]) => (
+                  <li key={to}><Link to={to} className={link}>{label}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          ))}
+        </div>
 
-                    <p className="mt-6 text-sm text-white/60">
-                        {REQUIREMENTS.minMacOSLabel} · {REQUIREMENTS.architecture} ·{' '}
-                        {REQUIREMENTS.downloadSize} download
-                    </p>
-                    <p className="mt-2 text-xs text-white/55 max-w-md mx-auto leading-relaxed">
-                        Signed and notarized by Apple. {REFUND_POLICY}
-                    </p>
-                </m.div>
-
-                {/* The category pages, linked sitewide.
-                    They are the site's entry points from search but nothing on the home page
-                    pointed at them, which left them reachable only from the sitemap. A link
-                    in the footer of every page is the cheapest way to get them crawled and to
-                    pass the home page's authority into them. */}
-                <nav aria-label="Guides" className="mb-10">
-                    <h2 className="mb-4 text-[10px] font-semibold uppercase tracking-[0.22em] text-white/45">
-                        Guides
-                    </h2>
-                    <div className="flex flex-wrap items-center justify-center gap-x-6 text-sm font-light text-[var(--color-text-secondary)]">
-                        <Link to="/best-mac-notch-apps" className={footerLink}>
-                            Best Mac notch apps
-                        </Link>
-                        <Link to="/dynamic-island-for-mac" className={footerLink}>
-                            Dynamic Island for Mac
-                        </Link>
-                        <Link to="/mac-notch-app" className={footerLink}>
-                            What is a notch app?
-                        </Link>
-                        <Link to="/alternatives/notchnook" className={footerLink}>
-                            NotchNook alternatives
-                        </Link>
-                        <Link to="/alternatives/boring-notch" className={footerLink}>
-                            Boring Notch alternatives
-                        </Link>
-                        <Link to="/blog/how-to-hide-macbook-notch" className={footerLink}>
-                            How to hide the notch
-                        </Link>
-                    </div>
-                </nav>
-
-                <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-white/5 text-sm font-light text-[var(--color-text-secondary)]">
-                    <div className="flex items-center gap-2 mb-2 md:mb-0">
-                        <HomeLink className="font-semibold text-white tracking-tight hover:opacity-80 transition-opacity py-3">Dynamic Notch</HomeLink>
-                        <span>© {COPYRIGHT_YEAR}</span>
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-center gap-x-6">
-                        <HomeLink className={footerLink}>Home</HomeLink>
-                        <Link to="/blog" className={footerLink}>Blog</Link>
-                        <Link to="/changelog" className={footerLink}>Changelog</Link>
-                        <Link to="/privacy" className={footerLink}>Privacy Policy</Link>
-                        <Link to="/terms" className={footerLink}>Terms of Service</Link>
-                        <Link to="/contact" className={footerLink}>Contact</Link>
-                        <a
-                            href={SOCIAL.x}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Dynamic Notch on X"
-                            className={footerLink}
-                        >
-                            X
-                        </a>
-                        <a
-                            href={SOCIAL.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="Aryaan on GitHub"
-                            className={footerLink}
-                        >
-                            GitHub
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </footer>
-    );
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 text-sm text-[var(--color-text-secondary)]">
+          <HomeLink className={`${link} font-semibold text-white`}>Dynamic Notch</HomeLink>
+          <span>© {COPYRIGHT_YEAR}</span>
+          <Outside href={SOCIAL.x} label="Dynamic Notch on X">X</Outside>
+          <Outside href={SOCIAL.github} label="Aryaan on GitHub">GitHub</Outside>
+          <span className="md:ml-auto">Not made by or connected to Apple.</span>
+        </div>
+      </div>
+    </footer>
+  );
 }

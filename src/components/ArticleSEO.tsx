@@ -11,7 +11,7 @@ interface ArticleSEOProps {
 }
 
 /**
- * Title and description for an article route, plus the `- Dynamic Notch Blog` suffix.
+ * Title and description for an article route.
  *
  * The `BlogPosting` JSON-LD for every article is emitted by `scripts/prerender.js`,
  * which enriches each entry with author, publisher, image, dateModified and
@@ -23,7 +23,7 @@ interface ArticleSEOProps {
 export default function ArticleSEO({ title, description, url }: ArticleSEOProps) {
   return (
     <SEO
-      title={`${title} - Dynamic Notch Blog`}
+      title={title}
       description={description}
       type="article"
       url={url}

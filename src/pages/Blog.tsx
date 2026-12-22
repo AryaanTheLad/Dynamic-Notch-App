@@ -1,8 +1,7 @@
-import { m } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
 import { useEntrance } from '../hooks/useEntrance';
-import { POSTS } from '../data/posts.js';
+import { POSTS, postPath } from '../data/posts.js';
 
 export default function Blog() {
     const entrance = useEntrance();
@@ -10,26 +9,25 @@ export default function Blog() {
     return (
         <div className="mx-auto max-w-6xl px-6 pt-32 pb-20">
             <SEO
-              title="Dynamic Notch Blog: MacBook Notch Utilities and Customization"
-              description="Guides on the MacBook notch: how to hide it, how to customize it, how to turn it into a Dynamic Island, and how a native Mac utility keeps your menu bar clear."
+              title="MacBook Notch Guides and Tips: Dynamic Notch Blog"
+              description="Practical guides to the MacBook notch: hide it, customise it, fix menu bar icons stuck behind it, and make the space useful."
             />
-            <m.div {...entrance({ duration: 0.6 })} className="mb-14 text-center">
+            <div {...entrance({ duration: 0.6 })} className="mb-14 text-center">
                 <h1 className="title-gradient text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
-                    The Dynamic Notch Journal
+                    MacBook notch guides
                 </h1>
                 <p className="mx-auto mt-5 max-w-2xl text-base font-light leading-relaxed text-[var(--color-text-secondary)] md:text-lg">
-                    How to hide the notch, how to customize it, and what happens when you stop
-                    hiding it and give it something to do.
+                    Hide it, fix the icons it swallows, or give it something to do.
                 </p>
-            </m.div>
+            </div>
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
                 {POSTS.map((post, i) => (
-                    <m.div
+                    <div
                         key={post.id}
                         {...entrance({ inView: true, delay: i * 0.1, duration: 0.5 })}
                     >
-                        <Link to={`/blog/${post.id}`} className="group block h-full">
+                        <Link to={postPath(post)} className="group block h-full">
                             <article className="flex h-full cursor-pointer flex-col rounded-3xl border border-white/[0.07] bg-[var(--color-surface)] p-6 transition-colors duration-300 hover:border-white/15 hover:bg-[var(--color-surface-raised)]">
                                 <div className="mb-4 flex items-center gap-3 text-xs text-[var(--color-text-secondary)]">
                                     <time dateTime={post.dateISO}>{post.date}</time>
@@ -50,7 +48,7 @@ export default function Blog() {
                                 </div>
                             </article>
                         </Link>
-                    </m.div>
+                    </div>
                 ))}
             </div>
         </div>

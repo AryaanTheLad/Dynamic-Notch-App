@@ -11,7 +11,19 @@ import { CHECKOUT_URL, PRICE } from '../data/product.js';
  * placement and pass their route as `page`, so the funnel stays five buckets wide while
  * still attributing a sale to the specific page that earned it.
  */
-export type CtaPlacement = 'navbar' | 'hero' | 'pricing' | 'footer' | 'article' | 'landing';
+export type CtaPlacement =
+  | 'navbar'
+  | 'hero'
+  | 'pricing'
+  | 'footer'
+  | 'article'
+  | 'landing'
+  /* Home page only: inside the notch, after the film, after the 5.0 tour, the price table
+     and the bar that follows a phone visitor. */
+  | 'notch'
+  | 'film'
+  | 'tour'
+  | 'sticky';
 
 /**
  * Conversion events, in one place.
@@ -110,7 +122,7 @@ export function trackDemoPlayed(placement: string) {
 }
 
 /** A phone visitor took the handoff instead of bouncing off Mac-only software. */
-export function trackMobileHandoff(method: 'email' | 'copy_link') {
+export function trackMobileHandoff(method: 'share' | 'copy_link') {
   send('mobile_handoff', { method });
 }
 

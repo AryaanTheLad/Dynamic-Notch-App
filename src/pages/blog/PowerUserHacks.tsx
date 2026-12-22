@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import ArticleSEO from '../../components/ArticleSEO';
 import ArticleFooter from '../../components/ArticleFooter';
 import { useEntrance } from '../../hooks/useEntrance';
@@ -9,18 +8,18 @@ export default function PowerUserHacks() {
     return (
         <div className="pt-32 pb-20 px-6 max-w-4xl mx-auto">
             <ArticleSEO 
-                title="5 Essential macOS Customization Hacks for Power Users in 2026"
+                title="5 macOS Customisation Hacks for Power Users in 2026"
                 description="Real speed on a Mac comes from cutting the small errands, not from writing scripts. Five changes that remove window switching from your day."
                 publishDate="2026-06-12"
                 url="https://www.dynamicnotch.tech/blog/mac-power-user-hacks"
             />
-            <m.article
+            <article
                 {...entrance({ duration: 0.6 })}
                 className="prose prose-invert prose-lg max-w-none"
             >
                 <header className="mb-12">
                     <h1 className="title-gradient mb-4 text-4xl font-semibold tracking-[-0.03em] md:text-5xl">
-                        5 Essential macOS Customization Hacks for Power Users in 2026
+                        5 macOS Customisation Hacks for Power Users in 2026
                     </h1>
                     <div className="flex items-center gap-4 text-sm text-[var(--color-text-secondary)]">
                         <span className="font-medium text-white/80">By Aryaan</span>
@@ -43,7 +42,7 @@ export default function PowerUserHacks() {
 
                     <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">2. Turn Unused Display Hardware into an Interactive Shelf</h2>
                     <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                        The hardware camera notch on modern MacBooks used to be a dead zone. With <strong>Dynamic Notch</strong>, you can transform that static bezel into an expanded HUD. Use it as a temporary drag-and-drop file tray, media player, clipboard manager, or quick note container, keeping your desktop completely clean while keeping essential tools a hover away.
+                        The hardware camera notch on modern MacBooks used to be a dead zone. With <strong>Dynamic Notch</strong>, it opens when you point at it. Use it as a temporary drag-and-drop file tray, media player, clipboard manager, or quick note container, keeping your desktop completely clean while keeping essential tools a hover away.
                     </p>
 
                     <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">3. Master Contextual Keyboard Shortcuts & Hot Corners</h2>
@@ -61,7 +60,7 @@ export default function PowerUserHacks() {
                         Visual harmony breeds mental clarity. Matching your macOS accent colors with clean wallpapers, dark mode interfaces, and subtle translucent glass elements reduces eye strain during long coding or design sessions. Software designed with native macOS translucency automatically adapts to your system wallpaper for a unified, modern aesthetic.
                     </p>
                 </section>
-            </m.article>
+            </article>
             <ArticleFooter currentId="mac-power-user-hacks" />
         </div>
     );

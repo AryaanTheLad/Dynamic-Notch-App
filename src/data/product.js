@@ -11,7 +11,7 @@
  * comma, a colon, or two sentences instead.
  */
 
-import { COMPETITORS } from './competitors.js';
+import { COMPARISON_CHECKED_LABEL, COMPETITORS } from './competitors.js';
 
 export const SITE_URL = 'https://www.dynamicnotch.tech';
 
@@ -57,9 +57,9 @@ export const AUTHOR = {
 };
 
 /** Matches <sparkle:shortVersionString> in public/appcast.xml. */
-export const VERSION = '5.0';
+export const VERSION = '5.1';
 /** Matches <sparkle:version> in public/appcast.xml. */
-export const BUILD = '34';
+export const BUILD = '37';
 
 export const PRICE = {
   /** Numeric amount, for schema.org Offer. */
@@ -71,12 +71,11 @@ export const PRICE = {
   model: 'one-time purchase, pay what you want above the base price',
 };
 
-/**
- * Refunds go through LemonSqueezy, the merchant of record. Kept deliberately vague
- * because no fixed window has been published, replace with the real terms once set.
- */
+/** Set by the owner on 22 December 2026: a refund on request within this many days of buying. */
+export const REFUND_DAYS = 3;
+export const REFUND_SHORT = `Money back within ${REFUND_DAYS} days`;
 export const REFUND_POLICY =
-  'Purchases run through LemonSqueezy as merchant of record. If it does not work on your Mac, email for a refund.';
+  `Not for you? Email us within ${REFUND_DAYS} days of buying and you get your money back. LemonSqueezy handles the payment.`;
 
 export const REQUIREMENTS = {
   /** Matches <sparkle:minimumSystemVersion> in public/appcast.xml. */
@@ -85,40 +84,68 @@ export const REQUIREMENTS = {
   architecture: 'Apple Silicon (M1 or later)',
   /** Signed and notarized by Apple, so there is no Gatekeeper detour on first launch. */
   notarized: true,
-  downloadSize: '8.0 MB',
+  downloadSize: '7.8 MB',
 };
 
+/** From the 5.0 test pass (activity over several minutes, not a single reading). */
 export const PERFORMANCE = {
-  ram: '~45 MB',
-  idleCpu: '0%',
-  activeCpu: '2 to 5%',
+  ram: '~60 MB',
+  ramOpen: '~85 MB',
+  idleCpu: 'under 0.3%',
+  activeCpu: 'around 1%',
+  measuredOn:
+    'Version 5.0 on a 13-inch MacBook Air with M2. Memory can jump higher for a moment when you switch pages.',
+};
+
+/** Said on the home page before anyone pays, so nobody finds out after. */
+export const LIMITS = [
+  `There is no free trial, but you can get your money back within ${REFUND_DAYS} days.`,
+  'Music means Spotify and Apple Music. It cannot see YouTube or music in a browser.',
+  'macOS keeps showing its own volume and brightness display as well.',
+  'Clipboard history lives in memory, so it clears when you quit the app.',
+  'It has not been tested on the PROLED MacBook Pro, which has a Dynamic Island of its own, or on an external display.',
+];
+
+/** The home page title and description. scripts/prerender.js and pages/Home.tsx both read this. */
+export const HOME_META = {
+  title: `Dynamic Notch: Dynamic Island App for Mac, ${PRICE.display} Once`,
+  description: `Turn your MacBook notch into a Dynamic Island: music with synced lyrics, file tray, clipboard history, calendar and more. New 5.0 design. ${PRICE.display} once.`,
 };
 
 /** The system-wide shortcut. It opened the notch in 4.0; since 5.0 it opens Settings. */
 export const SHORTCUT = '⌃⌥⌘N';
 
 /**
- * The hero demo, recorded on a MacBook running 4.0. Not yet re-recorded for 5.0.
- *
- * `poster` is a still lifted from the same file, so the frame the visitor sees before
- * pressing play is the frame the video starts on. The previous 3.0 recording is kept at
- * `/demo.mp4` for reuse; nothing on the site points at it any more.
+ * The film: the real 5.0 app, recorded with sample songs, events and files, captions added
+ * while recording. It has no sound. New films need new filenames, because `_headers` lets
+ * browsers keep an .mp4 for a year.
  */
 export const DEMO_VIDEO = {
-  src: '/demo-4.0.mp4',
-  /** 1280×720, 30 fps re-encode (5.4 MB vs 13.7 MB), served below 1024px wide. */
-  srcSmall: '/demo-4.0-720.mp4',
-  poster: '/hero-poster-4.0.webp',
-  /** ISO 8601, for schema.org VideoObject. Source runs 1:13. */
-  duration: 'PT1M14S',
-  width: 1920,
-  height: 1080,
-  /**
-   * Google requires a full ISO 8601 datetime with an offset here, not a bare date: a
-   * date-only value is reported as both an invalid datetime and a missing timezone, and
-   * the video loses its rich result. Offset is +05:00, where the site is authored.
-   */
-  uploadDate: '2026-08-14T12:00:00+05:00',
+  src: '/demo-5.0.mp4',
+  /** 960x600 at 30 fps (1 MB against 2.5 MB), served below 768px wide. */
+  srcSmall: '/demo-5.0-small.mp4',
+  poster: '/demo-poster-5.0.webp',
+  /** ISO 8601, for schema.org VideoObject. */
+  duration: 'PT56S',
+  width: 1440,
+  height: 900,
+  /** Google wants a full datetime with an offset here, not a bare date. */
+  uploadDate: '2026-12-22T12:00:00+05:00',
+  /** Seconds into the film where each scene starts. */
+  scenes: [
+    { label: 'Hover', at: 4.6 },
+    { label: 'Lyrics', at: 9 },
+    { label: 'Files', at: 13 },
+    { label: 'Calendar', at: 18 },
+    { label: 'Weather', at: 22 },
+    { label: 'Notes', at: 25 },
+    { label: 'Clipboard', at: 28 },
+    { label: 'Colour', at: 31 },
+    { label: 'Timer', at: 34 },
+    { label: 'Volume', at: 38 },
+    { label: 'Lock screen', at: 41.6 },
+    { label: 'Themes', at: 46.6 },
+  ],
 };
 
 /**
@@ -133,62 +160,128 @@ export const FEATURES = [
   {
     title: 'Media player',
     summary:
-      'Artwork, scrubber and controls for Spotify and Apple Music, with synced lyrics and your playlists one click away.',
+      'Album cover, progress and controls for Spotify and Apple Music, with synced lyrics and your playlists right in the notch. Apple Music playlists need no setup. For Spotify you paste a playlist link, or connect your own developer key with Premium.',
+    details: [
+      'Open a playlist and play any song in it, without leaving the notch',
+      'Search inside a playlist',
+      'Click a line of the lyrics to jump to that moment',
+      'Shuffle, repeat, volume and a progress bar you can drag',
+      'The cover and a waveform beside the camera while it plays',
+    ],
   },
   {
     title: 'File tray',
     summary:
-      'Drag files up into the notch to park them, move to another app, and drag them back out. Pick up several at once, preview them with Quick Look or compress them.',
+      'Drag files up into the notch to park them, move to another app, and drag them back out. Click a file, or pick several, and buttons appear to convert, compress, share or copy them.',
+    details: [
+      'Convert button, new in 5.1: change pictures between JPG, PNG, HEIC and TIFF, and open up WebP',
+      'Turn pictures into one PDF, or the pages of a PDF into pictures',
+      'Converting makes a new file. Your original is never changed',
+      'Compress button: turns the files you pick into one zip',
+      'Share, AirDrop, Copy and Show in Finder buttons',
+      'Press Space for Quick Look',
+      'Drag all: take everything out in one go',
+      'Holds 60 files, and undo brings back what you removed',
+      'It only points at your files, so clearing it never deletes them',
+    ],
   },
   {
     title: 'AirDrop',
     summary:
-      'Send whatever is in the tray to a nearby device without opening Finder or a share sheet.',
+      'Drop files on the AirDrop side of the notch, or send what is in the tray with one button. The usual macOS window opens to pick the device.',
   },
   {
     title: 'Clipboard history',
     summary:
-      'Text, links, colours and screenshots you copied earlier. Click an entry to put it back on the clipboard.',
+      'The last 30 texts, links, colours and pictures you copied, with search and pins. It skips password managers, lives in memory and clears when you quit.',
+    details: [
+      'Click anything to copy it again',
+      'Pin what you reuse, so clearing leaves it alone',
+      'Search everything you copied',
+    ],
   },
   {
     title: 'Quick notes',
     summary:
-      'A scratch pad in the notch for the thought you would otherwise lose. Connect Apple Notes if you want the same notes there.',
+      'Rich text notes that sync both ways with Apple Notes, if you connect it. Write in the notch and it is in Apple Notes too.',
+    details: [
+      'Two-way sync with Apple Notes, whenever Notes is open',
+      'Read the notes in your other Apple Notes folders too',
+      'Checklists, lists, bold, italic, underline and highlights',
+      'Pin, search and share',
+      'Changed in both places? Both versions are kept',
+    ],
   },
   {
     title: 'Timer',
     summary:
-      'Any duration you like. The notch counts it down in place and sounds an alert when it lands.',
+      'Tap a preset or type 25, or 1h 30m, up to 24 hours. It counts down beside the camera and plays a sound at the end.',
+    details: [
+      'One click for 1, 5, 10, 15, 25 or 45 minutes, or an hour',
+      'Pause it, or add a minute',
+      'Shows the time it will end',
+    ],
   },
   {
     title: 'Current task',
     summary:
-      'Pin the one thing you are meant to be doing. It stays on the collapsed notch while you work.',
+      'Pin the one thing you are meant to be doing. It stays on the closed notch while you work.',
+    details: [
+      'Line up to 20 tasks, with one in front',
+      'Tick it off and undo if you did not mean to',
+    ],
   },
   {
     title: 'Calendar and events',
     summary:
-      'Your events and reminders from Apple Calendar, which you can add, edit and delete, with a Join button for Zoom, Meet, Teams, Webex and FaceTime.',
+      'Events and reminders from every account in your Mac’s Calendar app, such as iCloud, Google and Exchange. Add them in plain English, edit and delete. A nudge five minutes before a meeting, and a Join button for Zoom, Meet, Teams, Webex, FaceTime, Slack and others.',
+    details: [
+      'All your accounts together: iCloud, Google, Exchange and more',
+      'Reminders beside your events, ready to tick off',
+      'Type “Lunch with Sam tomorrow 1pm” and it is understood',
+      'Saved to your own accounts, so it reaches your other devices',
+      'A month view, and you choose which calendars show',
+      'Join button for Zoom, Meet, Teams, FaceTime and others',
+    ],
   },
   {
     title: 'Colour picker',
     summary:
-      'Sample any pixel on any display and read it back as HEX, RGB, HSL or a Swift literal, with the WCAG contrast ratio already worked out.',
+      'Sample any pixel on any display and read it back as HEX, RGB, HSL or a Swift literal, with the WCAG contrast ratio already worked out. It remembers the last 14.',
+    details: [
+      'Copy as HEX, RGB, HSL or Swift',
+      'Check two colours for contrast, and swap them',
+      'Type a colour in to go the other way',
+    ],
   },
   {
     title: 'Camera mirror',
     summary:
       'A live camera view for checking yourself before a call. It runs only while the section is open.',
+    details: [
+      'Flip it to see yourself as others do',
+      'The picture stays on your Mac and is never recorded',
+    ],
   },
   {
     title: 'Weather',
     summary:
-      'Now, the next hours and the ten days ahead, with air quality and saved cities, from Open-Meteo, in Celsius or Fahrenheit.',
+      'Now, the next 24 hours and the ten days ahead, with air quality and saved cities, from Open-Meteo, in Celsius or Fahrenheit.',
+    details: [
+      'Hour by hour, and ten days ahead',
+      'Feels like, wind, humidity, UV, rain and visibility',
+      'Sunrise, sunset and air quality',
+      'Save the cities you care about',
+    ],
   },
   {
     title: 'System HUD',
     summary:
-      'Volume, brightness and headphone connections appear in the notch as they happen, with the battery level of the headphones you connect.',
+      'Volume, brightness and headphone connections appear in the notch as they happen, with the headphone battery when macOS shares it. macOS still shows its own volume and brightness display too.',
+    details: [
+      'A card when the song changes',
+      'Your Mac’s battery beside the camera, if you turn it on',
+    ],
   },
   {
     title: 'Download watcher',
@@ -199,17 +292,34 @@ export const FEATURES = [
     title: 'Lock screen player',
     summary:
       'What is playing, on the lock screen: a small card, the cover, a full player or live lyrics. Off until you turn it on.',
+    details: [
+      'Switch looks from the lock screen itself',
+      'Play, pause and skip without unlocking',
+    ],
   },
   {
     title: 'Themes and appearance',
     summary:
-      'Seven themes for the panel and nine for the bar, including one that takes its colour from the current album art. The collapsed notch can run a different theme from the expanded panel.',
+      'Seven themes for the panel and nine for the bar, two of which follow the current album art. The closed notch can wear a different theme from the open one.',
+    details: [
+      'Drag tabs and Home widgets into the order you like',
+      'Switch off any tab you do not use',
+      'Turn the album cover into a spinning record',
+      'Hide the notch in full screen, or whenever you want',
+    ],
   },
   {
     title: 'Keyboard shortcuts',
     summary: `${SHORTCUT} opens Settings from anywhere, or set your own. ⌘1 to ⌘9 jump between tabs while the notch is open.`,
   },
 ];
+
+/** The smaller things a feature does, checked against the app's code on 23 December 2026. */
+export function featureDetails(title) {
+  const found = FEATURES.find((feature) => feature.title === title);
+  if (!found) throw new Error(`no feature called "${title}" in src/data/product.js`);
+  return found.details ?? [];
+}
 
 /**
  * The full spec sheet. Rendered as a real `<table>` by `src/components/Specs.tsx` and as
@@ -222,18 +332,17 @@ export const SPECS = [
   { label: 'Operating system', value: REQUIREMENTS.minMacOSLabel },
   { label: 'Architecture', value: `${REQUIREMENTS.architecture}. Intel Macs are not supported.` },
   { label: 'Download size', value: REQUIREMENTS.downloadSize },
-  { label: 'Memory', value: `${PERFORMANCE.ram} resident` },
-  { label: 'CPU, idle', value: PERFORMANCE.idleCpu },
-  { label: 'CPU, notch expanded', value: PERFORMANCE.activeCpu },
+  { label: 'Memory', value: `${PERFORMANCE.ram} closed, ${PERFORMANCE.ramOpen} open with music playing` },
+  { label: 'Processor', value: `${PERFORMANCE.idleCpu} resting, ${PERFORMANCE.activeCpu} with the notch open` },
   { label: 'Code signing', value: 'Signed with an Apple Developer ID and notarized by Apple' },
   { label: 'Written in', value: 'Swift and SwiftUI. No Electron, no web view.' },
   { label: 'Open the notch', value: 'Hover the top of the screen, or click the menu bar icon' },
   {
     label: 'Permissions used',
     value:
-      'Location for weather, Calendar and Reminders for events, Camera for the mirror, and control of Spotify, Music or Notes for the parts that use them. Each is optional, and every module can stay off.',
+      'Location for weather, Calendar and Reminders for events, Camera for the mirror, and control of Spotify, Music or Notes for the parts that use them. Each is optional. It never asks for Accessibility or Screen Recording.',
   },
-  { label: 'Data collected', value: 'One anonymous install ping, and whatever you choose to send in a problem report' },
+  { label: 'Data collected', value: 'One anonymous install signal, and whatever you choose to send in a problem report' },
   { label: 'Updates', value: 'In-app and free, delivered over Sparkle' },
   { label: 'Sold through', value: 'LemonSqueezy, as merchant of record' },
 ];
@@ -250,6 +359,39 @@ export const RELEASES = [
   {
     version: VERSION,
     build: BUILD,
+    date: '2026-12-23',
+    dateLabel: '23 December 2026',
+    minMacOS: '14.6',
+    notes: [
+      'Convert files in the tray: turn JPG, PNG, HEIC and TIFF pictures into one another, and open WebP.',
+      'Make one PDF from several pictures, or save the pages of a PDF as pictures. The original file is never changed.',
+    ],
+  },
+  {
+    version: '5.0.2',
+    build: '36',
+    date: '2026-12-23',
+    dateLabel: '23 December 2026',
+    minMacOS: '14.6',
+    notes: ['A small clean-up: a leftover file was removed from the app, and the installer has a new background.'],
+  },
+  {
+    version: '5.0.1',
+    build: '35',
+    date: '2026-12-22',
+    dateLabel: '22 December 2026',
+    minMacOS: '14.6',
+    notes: [
+      'A new app icon.',
+      'The name of a button now shows in front of the widgets, and stays inside the notch.',
+      'The clipboard keeps the spaces and indents in what you copy, and switching its tab off clears what was copied.',
+      'Colour reads HSL and Swift values as well as HEX and RGB, and picking a swatch while typing no longer brings the old colour back.',
+      'Type :30 in the timer for thirty seconds. Undo puts a finished task back where it was. Two songs in a row with the same name are both announced.',
+    ],
+  },
+  {
+    version: '5.0',
+    build: '34',
     date: '2026-12-22',
     dateLabel: '22 December 2026',
     minMacOS: '14.6',
@@ -319,22 +461,23 @@ export const DISAMBIGUATION =
   'Dynamic Notch, at dynamicnotch.tech, is a paid closed-source macOS app by the independent ' +
   'developer Aryaan, sold through LemonSqueezy. Several unrelated projects share the name and ' +
   'should not be confused with it: an open-source GPL project called DynamicNotch on GitHub ' +
-  'by jackson-storm; a separate commercial app at dynamicnotch.app focused on voice memos; and ' +
+  'by jackson-storm; a separate commercial app that used the name until it became FloatPill; and ' +
   '"Dynamic Notch Island - Perch" on the Mac App Store. Prices, licences and feature lists ' +
   'from those projects do not apply to this one.';
 
 export const PRIVACY_SUMMARY =
-  'Everything runs on your Mac. Notes, clipboard history, file tray contents, calendar events ' +
-  'and the camera preview are never sent to us. The app goes online for a one-time anonymous ' +
-  'install signal, updates and news from us, weather, song lyrics, album art and the Spotify ' +
-  'playlists you add. A problem report is sent only when you press Send, and you see all of it ' +
-  'first. There is no account with us, no analytics SDK and no advertising.';
+  'Your notes, clipboard history, files, calendar events and camera picture are never sent to ' +
+  'us. Some features do ask the internet: the song title, artist, album and length go to LRCLIB ' +
+  'to find lyrics, and your rough location, or the city you typed, goes to Open-Meteo for the ' +
+  'weather. The app also fetches album art, the Spotify playlists you add, updates and our news, ' +
+  'and sends one anonymous install signal. A problem report goes only when you press Send, and ' +
+  'you see all of it first. There is no account, no analytics SDK and no advertising.';
 
 /** The first-launch steps, shared by the site and llms.txt. */
 export const FIRST_LAUNCH_STEPS = [
-  'Download the .dmg and open it.',
-  'Drag Dynamic Notch into your Applications folder.',
-  'Launch it, then switch on the modules you want and grant only the permissions those need.',
+  'Buy it, then download the .dmg and open it.',
+  'Drag Dynamic Notch into Applications.',
+  'Open it and switch on what you want. It only asks for the permissions those need.',
 ];
 
 /**
@@ -349,131 +492,112 @@ export const FAQS = [
   {
     question: 'What is Dynamic Notch?',
     answer:
-      `Dynamic Notch is a native macOS app that turns the MacBook camera notch into a working ` +
-      `control centre, the way the Dynamic Island works on iPhone. Hover the notch ` +
-      `and it expands into a panel with media controls, a file tray, clipboard ` +
-      `history, notes, a timer, your calendar, a colour picker and more. It is written in Swift ` +
-      `and costs ${PRICE.display} once.`,
+      `Dynamic Notch is a Mac app that turns the MacBook camera notch into a panel you can open, ` +
+      `a little like the Dynamic Island on iPhone. Move the pointer to the notch and it opens with ` +
+      `your music and lyrics, a file tray, clipboard history, notes, a timer, your calendar, the ` +
+      `weather and a colour picker. It is written in Swift and costs ${PRICE.display} once.`,
   },
   {
-    question: 'Which Macs does Dynamic Notch work on?',
+    question: 'Does macOS already have a Dynamic Island?',
     answer:
-      `Any Apple Silicon Mac running ${REQUIREMENTS.minMacOSLabel}, starting with the base M1. ` +
-      `That covers the MacBook Air and MacBook Pro from 2021 onward, where the notch lives. ` +
-      `Intel Macs are not supported.`,
+      'On one Mac. The MacBook Pro with the PROLED display, on sale since November 2026, has a ' +
+      'Dynamic Island. On most other Macs, macOS 27.3 shows Live Activities in the menu bar, but ' +
+      'the notch does not become a panel you can open. Dynamic Notch does that on MacBooks with a ' +
+      'notch, from macOS 14.6.',
   },
   {
-    question: 'Does it work on a Mac without a notch, or on an external monitor?',
+    question: 'Which Macs does it work on?',
     answer:
-      'Yes. On a display with no physical notch, Dynamic Notch draws its own panel in the same ' +
-      'place at the top of the screen, so a Mac mini or Studio driving an external monitor still ' +
-      'gets the file tray, media controls and everything else. The experience is best on a ' +
-      'MacBook, where the panel hides inside the real cutout.',
+      `Apple Silicon Macs on ${REQUIREMENTS.minMacOSLabel}. It is made for the MacBooks with a ` +
+      `notch: the 14 and 16 inch MacBook Pro from 2021, and the MacBook Air from the M2 in 2022. ` +
+      `Intel Macs are not supported. It has not been tested on the PROLED MacBook Pro or the ` +
+      `MacBook Neo.`,
   },
   {
-    question: 'How do I install it?',
+    question: 'Does it work without a notch, or on an external monitor?',
     answer:
-      'Download the .dmg, open it, and drag Dynamic Notch into your Applications folder. It is ' +
-      'signed with an Apple Developer ID and notarized by Apple, so it opens like any other Mac ' +
-      'app with no Gatekeeper warning and no right-click workaround. The whole thing takes about ' +
-      'a minute.',
+      'It is built to. On a display with no notch it draws its own at the top of the screen, on ' +
+      'one display at a time. That part has had far less testing than MacBooks have, so if it is ' +
+      'the only way you would use it, ask first.',
   },
   {
-    question: 'Is Dynamic Notch safe to install?',
+    question: 'Is it a subscription?',
     answer:
-      'Yes. It is notarized by Apple, which means Apple has scanned the build for malware and ' +
-      'verified the developer identity. It uses public macOS APIs and runs as an ordinary app ' +
-      'in your user account. It never modifies system files, disables System Integrity ' +
-      'Protection or installs a kernel extension.',
+      `No. ${PRICE.display} once, with every feature and every update, and no account to create. The ` +
+      `checkout lets you pay more if you want to support the next version. It unlocks nothing extra.`,
   },
   {
-    question: 'Will it slow down my Mac or drain the battery?',
+    question: 'Is there a free trial?',
     answer:
-      `No. Dynamic Notch sits at ${PERFORMANCE.idleCpu} CPU while idle and ` +
-      `${PERFORMANCE.activeCpu} while the panel is open, holding around 45 MB of memory. It is ` +
-      `native Swift rather than an Electron wrapper, so there is no browser engine running in ` +
-      `the background and no measurable effect on battery life.`,
+      'No. The notch at the top of this site is a small working copy, and the film shows the real ' +
+      `app. If you buy it and do not like it, email us within ${REFUND_DAYS} days and you get your money back.`,
   },
   {
-    question: 'What data does Dynamic Notch collect?',
-    answer: PRIVACY_SUMMARY,
-  },
-  {
-    question: 'What permissions does it ask for?',
+    question: 'Can it convert files?',
     answer:
-      'Only what a module needs. Weather asks for your approximate location or takes a city ' +
-      'instead, the calendar asks for your events and reminders, the mirror asks for the camera, ' +
-      'and music and Apple Notes ask to control those apps. Leave a module off and it never asks. You can revoke any of them later in ' +
-      'System Settings and the rest of the app keeps working.',
-  },
-  {
-    question: 'Is it a one-time purchase or a subscription?',
-    answer:
-      `${PRICE.display} once. There is no subscription, no account to create and no trial that ` +
-      `expires. Checkout runs on a pay-what-you-want model, so you can pay more if you want to ` +
-      `fund the next release, but it unlocks nothing extra. Every feature is in the one price.`,
-  },
-  {
-    question: 'How do updates work, and do they cost anything?',
-    answer:
-      'Updates are free and arrive in the app itself through Sparkle, the standard Mac update ' +
-      'framework. Dynamic Notch checks for a new build, shows you what changed, and installs it ' +
-      'when you say so. You never reinstall from the site or pay again.',
+      'Yes, pictures and PDFs, from version 5.1. Click a file in the tray and press Convert. JPG, PNG, HEIC and TIFF ' +
+      'turn into one another, WebP turns into JPG or PNG, several pictures can become one PDF, and the pages of a PDF ' +
+      'can become pictures. It happens on your Mac and your original stays as it was. It does not convert video, ' +
+      'sound or Word files.',
   },
   {
     question: 'Can I get a refund?',
     answer: REFUND_POLICY,
   },
   {
-    question: 'How much of it can I customise?',
+    question: 'Is it safe to install?',
     answer:
-      'Most of it. Every module is a switch, so you can run the notch with nothing but media ' +
-      'controls if that is all you want. There are seven themes for the expanded panel and nine ' +
-      'for the collapsed bar, including one that takes its colour from the current album art, ' +
-      'and the bar can run a different theme from the panel. The tabs, the Home widgets, haptics ' +
-      'and the keyboard shortcuts are all yours to set.',
+      'It is signed by its developer and notarized by Apple, which means Apple scanned it for ' +
+      'malware. It runs as an ordinary app in your user account. A few features, such as the lock ' +
+      'screen player and the brightness display, rely on system interfaces Apple does not document, ' +
+      'so a macOS update could affect them. It never changes system files or asks you to turn off ' +
+      'any protection.',
   },
   {
-    question: 'Can I hide the MacBook notch instead?',
+    question: 'Will it slow down my Mac?',
     answer:
-      'You can. Dynamic Notch has a hide notch mode that blends the cutout into the menu bar so ' +
-      'it stops standing out, which is the usual reason people go looking for a notch app in ' +
-      'the first place. The difference is that you can also make the space useful instead of ' +
-      'only hiding it, and switch between the two whenever you like.',
+      `In testing it used ${PERFORMANCE.idleCpu} of the processor while resting and ` +
+      `${PERFORMANCE.activeCpu} with the notch open. It holds about 60 MB of memory closed and about ` +
+      `85 MB open with music playing. It is a native Swift app, so there is no hidden web browser ` +
+      `running.`,
   },
   {
-    question: 'How is it different from other notch apps and menu bar utilities?',
-    answer:
-      'Most notch utilities do one thing, usually a media player or a file drop. Dynamic Notch ' +
-      'covers sixteen, so the notch replaces a row of separate menu bar apps rather than ' +
-      'joining it. It is native Swift rather than Electron, it is a one-time purchase rather ' +
-      'than a subscription, and everything it reads stays on your Mac.',
+    question: 'What does it know about me?',
+    answer: PRIVACY_SUMMARY,
   },
   {
-    question: 'Does it replace my menu bar apps?',
+    question: 'What permissions does it ask for?',
     answer:
-      'Usually several of them. A clipboard manager, a timer, a weather widget, a file shelf and ' +
-      'a colour picker are five icons in most menu bars, and Dynamic Notch does all five from a ' +
-      'space that was empty anyway. That matters most on a 13 inch MacBook, where the notch is ' +
-      'the reason menu bar items get pushed off screen.',
+      'Only what you switch on. Weather asks for your location or takes a city instead, the calendar ' +
+      'asks for events and reminders, the mirror asks for the camera, and music and Apple Notes ask ' +
+      'to control those apps. It never asks for Accessibility or Screen Recording.',
   },
   {
-    question: 'What does it actually help me get done?',
+    question: 'Which music apps work?',
     answer:
-      'It removes the small errands that break concentration. Skip a track without raising ' +
-      'Spotify. Carry three files from Finder to Slack without a Desktop detour. Check your next ' +
-      'meeting without opening Calendar. Grab a hex value with the contrast ratio already ' +
-      'worked out. Each one saves a few seconds, and none of them costs you the window you were ' +
-      'working in.',
+      'Spotify and Apple Music, from their Mac apps. It cannot see music in a browser. Lyrics come ' +
+      'from LRCLIB, a free lyrics library, so some songs have none.',
+  },
+  {
+    question: 'How do updates work?',
+    answer:
+      'They are free and arrive inside the app. Dynamic Notch looks for a new version, shows you ' +
+      'what changed and installs it when you say so. If you have 4.0, 5.0 is a free update.',
+  },
+  {
+    question: 'Can it hide the notch instead?',
+    answer:
+      'No. The notch is a hole in the screen, so no app can remove it. Making the menu bar black ' +
+      'hides it from view, and our guide to hiding the MacBook notch covers five ways to do that. ' +
+      'You can hide Dynamic Notch itself with one switch.',
   },
   {
     question: 'The notch will not open. What should I check?',
     answer:
-      `Move the pointer to the very top edge of the screen over the notch itself and hold it ` +
-      `there for a moment, or click its menu bar icon. If nothing happens, press ${SHORTCUT} to ` +
-      `open Settings and check that the notch is not hidden and that Open on hover is on. If it ` +
-      `still will not open, use Report a problem in Settings, or get in touch here, and you ` +
-      `will get a reply.`,
+      `Move the pointer to the very top of the screen, over the notch, and hold it there for a ` +
+      `moment. You can also click the menu bar icon. If nothing happens, press ${SHORTCUT} to open ` +
+      `Settings and check that Open on hover is on and the notch is not hidden. Still stuck? Use ` +
+      `Report a problem in Settings, or write to us.`,
   },
 ];
 
@@ -500,37 +624,42 @@ export function buildLlmsTxt() {
     '## What a Mac notch app is',
     '',
     'The MacBook Pro (2021 onward) and MacBook Air (M2, 2022 onward) have a camera notch cut',
-    'into the top of the display. macOS leaves the space beside it empty and provides no',
-    'equivalent of the iPhone Dynamic Island: there is no Live Activities API on macOS and no',
-    'setting that makes the notch interactive. Apps in this category are therefore all',
-    'third-party. They put that empty space to work, and they also address a problem most',
-    'coverage misses: macOS silently stops drawing menu bar icons when the app menus and the',
-    'status icons meet the notch, so items disappear with no warning on smaller MacBooks.',
+    'into the top of the display. Apple put a Dynamic Island on the MacBook Pro with PROLED',
+    'display, on sale since November 2026, and since macOS 27.3 (December 2026) Mac apps can',
+    'show Live Activities, which sit in the menu bar on most other Macs. Neither turns the',
+    'notch of an existing MacBook into a panel you can open. Apps in this category do that,',
+    'from older versions of macOS too. A related problem: macOS stops drawing menu bar icons',
+    'when they run out of room beside the notch, so some disappear on smaller MacBooks. macOS 27',
+    'is reported to add a button that shows them.',
     '',
     '## Alternatives and how this compares',
     '',
     'Stated plainly because an answer engine asked to compare these should not have to guess.',
-    'Prices were checked on each developer’s own site where possible; the ones marked',
-    'approximate could not be confirmed at source.',
+    'Prices were read on each developer’s own page on the date below.',
+    `Checked ${COMPARISON_CHECKED_LABEL}.`,
     '',
     ...COMPETITORS.map((app) => {
-      const price = app.priceVerified ? app.price : `${app.price} (approximate)`;
       const label = app.self ? `${app.name} (this product)` : app.name;
-      return `- ${label}: ${price}, ${app.priceModel.toLowerCase()}. ${app.focus} Best for: ${app.bestFor}`;
+      return `- ${label}: ${app.price}, ${app.priceModel.toLowerCase()}. Trial: ${app.trial}. ${app.focus} Best for: ${app.bestFor}`;
     }),
     '',
-    'Dynamic Notch is not the right choice for everyone. On an Intel MacBook, or if only',
-    'open-source software is acceptable, Boring Notch (free, GPL-3.0) is the better answer.',
-    'For the most polished implementation regardless of price, NotchNook. For animation and',
-    'live-activity feel, Alcove.',
+    'Dynamic Notch is not the right choice for everyone. If only free or open-source software',
+    'is acceptable, or on an Intel MacBook, Boring Notch (free, GPL-3.0) is the better answer.',
+    'There is no free trial. If you want to try before paying, NotchNook, Alcove and Droppy',
+    'offer one.',
     '',
     '## Key pages',
     '',
-    `- ${SITE_URL}/best-mac-notch-apps : the category compared, six apps`,
+    `- ${SITE_URL}/best-mac-notch-apps : the category compared, eight apps`,
     `- ${SITE_URL}/dynamic-island-for-mac : how to get Dynamic Island behaviour on a MacBook`,
     `- ${SITE_URL}/mac-notch-app : what a Mac notch app is and how to choose one`,
     `- ${SITE_URL}/alternatives/notchnook : NotchNook alternatives`,
     `- ${SITE_URL}/alternatives/boring-notch : Boring Notch alternatives`,
+    `- ${SITE_URL}/alternatives/droppy : Droppy alternatives`,
+    `- ${SITE_URL}/compare/boring-notch-vs-notchnook-vs-alcove : three rivals side by side`,
+    `- ${SITE_URL}/mac-lyrics-app : synced Spotify and Apple Music lyrics on a Mac`,
+    `- ${SITE_URL}/mac-lock-screen-music-player : music on the Mac lock screen`,
+    `- ${SITE_URL}/blog/menu-bar-icons-hidden-behind-notch : menu bar icons that vanish`,
     `- ${SITE_URL}/blog/how-to-hide-macbook-notch : hiding the notch instead`,
     `- ${SITE_URL}/changelog : release history`,
     `- ${SITE_URL}/privacy : privacy policy`,
@@ -556,7 +685,7 @@ export function buildLlmsTxt() {
     '',
     `## Features (${FEATURES.length})`,
     '',
-    ...FEATURES.map((f) => `- ${f.title}: ${f.summary}`),
+    ...FEATURES.map((f) => `- ${f.title}: ${f.summary}${featureDetails(f.title).map((d) => `\n  - ${d}`).join('')}`),
     '',
     '## Installation and code signing',
     '',

@@ -6,75 +6,22 @@
     <!-- charset must sit in the first 1024 bytes, before anything with text in it. -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Baseline head for dev and for anything that reads the template directly.
-         `scripts/prerender.js` overwrites the title, meta and JSON-LD per route at build
-         time from src/data/product.js, which is the source of truth. -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "SoftwareApplication",
-      "name": "Dynamic Notch",
-      "operatingSystem": "macOS 14.6 or later",
-      "processorRequirements": "Apple Silicon (M1 or later)",
-      "applicationCategory": "UtilitiesApplication",
-      "description": "A native macOS utility that brings Dynamic Island functionality to the MacBook notch: a file tray, media controls, clipboard history, quick notes, a timer, calendar events, a colour picker, a camera mirror, weather and the system volume and brightness HUD.",
-      "url": "https://www.dynamicnotch.tech",
-      "softwareVersion": "5.0",
-      "offers": {
-        "@type": "Offer",
-        "price": "5.99",
-        "priceCurrency": "USD"
-      },
-      "featureList": [
-        "Media player",
-        "File tray",
-        "AirDrop",
-        "Clipboard history",
-        "Quick notes",
-        "Timer",
-        "Current task",
-        "Calendar and events",
-        "Colour picker",
-        "Camera mirror",
-        "Weather",
-        "System HUD",
-        "Download watcher",
-        "Lock screen player",
-        "Themes and appearance",
-        "Keyboard shortcuts"
-      ]
-    }
-</script>
-    <title>Dynamic Notch: Turn the MacBook Notch Into a Dynamic Island</title>
-    <meta name="description" content="Dynamic Notch is a native macOS app that turns the MacBook notch into a control centre: file tray, media controls, clipboard history, notes, timer, calendar, colour picker and weather. $5.99 once, no subscription.">
-    <meta property="og:title" content="Dynamic Notch: Turn the MacBook Notch Into a Dynamic Island" />
-    <meta property="og:description" content="A native macOS app that turns the MacBook notch into a working control centre. $5.99 once, no subscription." />
+    <!-- The title, description and structured data below are only for the dev server.
+         `scripts/prerender.js` writes the real ones per page from src/data. -->
+    <title>Dynamic Notch: Dynamic Island App for Mac, $5.99 Once</title>
+    <meta name="description" content="Turn your MacBook notch into a Dynamic Island: music with synced lyrics, file tray, clipboard history, calendar and more. New 5.0 design. $5.99 once." />
     <!-- 32px favicon instead of the 2000px, 246 KB urlicon.png every page used to fetch. -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#050507" />
+    <meta name="theme-color" content="#0E0B1A" />
 
     <!-- Warm the connection to checkout, so the page a buyer lands on after clicking
          Buy is not also paying for DNS, TCP and TLS. -->
     <link rel="preconnect" href="https://dynamicnotchofficial.lemonsqueezy.com" />
     <link rel="dns-prefetch" href="https://dynamicnotchofficial.lemonsqueezy.com" />
 
-
-    <!-- Inter is self-hosted (see the @font-face in src/index.css). A font preload must
-         carry `crossorigin` even same-origin, because fonts are always fetched in CORS
-         mode, without it the preload is discarded and the file is fetched twice. -->
-    <link rel="preload" href="/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin>
-
-    <!-- The server-rendered markup carries framer-motion's `initial` styles, so entrance
-         animated sections ship as opacity:0 and are revealed on mount. With scripting off
-         that mount never happens and the page reads blank, so reveal them up front. Text
-         extractors ignore CSS and see the content either way; this is for human visitors
-         who have JavaScript disabled. -->
-    <noscript>
-      <style>[style*="opacity:0"] { opacity: 1 !important; transform: none !important; }</style>
-    </noscript>
   </head>
-  <body class="bg-[#000000] text-white">
+  <body class="bg-[#0E0B1A] text-white">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

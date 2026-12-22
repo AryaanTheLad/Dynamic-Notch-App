@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
+import BuyButton from './BuyButton';
 import { LINK } from './prose';
-import { CHECKOUT_URL, FEATURES, PRICE, REQUIREMENTS } from '../data/product.js';
-import { trackCheckout } from '../lib/analytics';
+import { FEATURES, PRICE, REFUND_SHORT, REQUIREMENTS } from '../data/product.js';
 
 interface LandingCtaProps {
   /** Route without the leading slash, reported as `page` on checkout_start. */
@@ -9,32 +9,17 @@ interface LandingCtaProps {
   title?: string;
 }
 
-/**
- * The closing purchase block for the keyword landing pages. The comparison and category
- * pages are where most search visitors land, and they used to end with no way to buy:
- * a reader convinced by the page had to find the home page and scroll for the button.
- */
-export default function LandingCta({ page, title = 'Try it on your own notch' }: LandingCtaProps) {
+/** The closing purchase block for the pages people reach from search. */
+export default function LandingCta({ page, title = 'Put it on your own notch' }: LandingCtaProps) {
   return (
-    <div className="mt-12 rounded-2xl border border-white/12 bg-white/[0.04] p-6">
-      <h2 className="mb-3 text-xl font-semibold text-white">{title}</h2>
-      <p className="mb-5 text-[var(--color-text-secondary)]">
-        {FEATURES.length} modules, {REQUIREMENTS.minMacOSLabel} on Apple Silicon, {PRICE.display}{' '}
-        once with no subscription and no account. Signed and notarized by Apple. There is a{' '}
-        <Link to="/" className={LINK}>
-          1:14 demo on the home page
-        </Link>{' '}
-        recorded on a real MacBook if you would rather look before you buy.
+    <aside className="my-12 rounded-3xl bg-[var(--color-surface-raised)] p-7 md:p-9">
+      <h2 className="text-2xl font-semibold tracking-[-0.02em]">{title}</h2>
+      <p className="mb-6 mt-3 leading-relaxed text-[var(--color-text-secondary)]">
+        Dynamic Notch has {FEATURES.length} features for {PRICE.display}, once. No subscription, and {REFUND_SHORT.toLowerCase()}.{' '}
+        {REQUIREMENTS.minMacOSLabel} on Apple Silicon. The notch at the top of this page is a small working copy, and{' '}
+        <Link to="/#film" className={LINK}>the 56 second film</Link> shows the real one.
       </p>
-      <a
-        href={CHECKOUT_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        onClick={(e) => trackCheckout('landing', { page }, e)}
-        className="inline-flex h-12 items-center justify-center rounded-full bg-white px-8 font-medium tracking-[-0.01em] text-black transition-transform duration-300 hover:scale-[1.03] active:scale-95"
-      >
-        Get Dynamic Notch, {PRICE.display}
-      </a>
-    </div>
+      <BuyButton placement="landing" page={page} />
+    </aside>
   );
 }

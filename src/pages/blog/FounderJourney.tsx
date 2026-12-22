@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import ArticleSEO from '../../components/ArticleSEO';
 import ArticleFooter from '../../components/ArticleFooter';
 import { useEntrance } from '../../hooks/useEntrance';
@@ -9,12 +8,12 @@ export default function FounderJourney() {
     return (
         <div className="pt-32 pb-20 px-6 max-w-4xl mx-auto">
             <ArticleSEO 
-                title="Behind the Launch: What It Feels Like to Ship a Mac App and Earn Your First Payout"
+                title="Shipping a Mac App and Earning Your First Payout"
                 description="From late-night Swift debugging to pressing 'Publish', and that unforgettable email notification for your very first payout as an indie founder."
                 publishDate="2026-08-05"
                 url="https://www.dynamicnotch.tech/blog/founder-journey-first-payout"
             />
-            <m.article
+            <article
                 {...entrance({ duration: 0.6 })}
                 className="prose prose-invert prose-lg max-w-none"
             >
@@ -87,10 +86,10 @@ export default function FounderJourney() {
 
                     <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">The Road Ahead</h2>
                     <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                        Dynamic Notch started with a simple question and a few lines of code. Today, it’s actively helping thousands of Mac users stay in their flow state every day. If you’re currently sitting on an idea or working on a project of your own: finish it, ship it, and put it out there. The feeling of seeing your creation fly is worth every single late night.
+                        Dynamic Notch started with a simple question and a few lines of code. Today, it’s actively helping hundreds of Mac users stay in their flow state every day. If you’re currently sitting on an idea or working on a project of your own: finish it, ship it, and put it out there. The feeling of seeing your creation fly is worth every single late night.
                     </p>
                 </section>
-            </m.article>
+            </article>
             <ArticleFooter currentId="founder-journey-first-payout" />
         </div>
     );

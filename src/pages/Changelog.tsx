@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
 import SEO from '../components/SEO';
@@ -11,11 +10,11 @@ export default function Changelog() {
     return (
         <>
             <SEO
-                title="Changelog - Dynamic Notch"
-                description={`Every Dynamic Notch release, what changed in it, and the minimum macOS it needs. Currently on ${VERSION}.`}
+                title="Dynamic Notch 5.0: What's New and Full Changelog"
+                description="Dynamic Notch 5.0 brings a Liquid Glass design, synced lyrics, a lock screen player, a weather tab, calendar editing and a new file tray. Free update."
             />
             <div className="pt-32 pb-24 px-6 max-w-3xl mx-auto">
-                <m.div {...entrance({ duration: 0.6 })}>
+                <div {...entrance({ duration: 0.6 })}>
                     <h1 className="text-4xl font-semibold tracking-[-0.03em] title-gradient md:text-5xl">
                         Changelog
                     </h1>
@@ -34,7 +33,7 @@ export default function Changelog() {
 
                     <ol className="mt-14 space-y-6">
                         {RELEASES.map((release, index) => (
-                            <m.li
+                            <li
                                 key={release.version}
                                 {...entrance({ inView: true, delay: 0.05 * index, y: 20 })}
                                 className="rounded-3xl border border-white/[0.07] bg-[var(--color-surface)] p-6 md:p-7"
@@ -78,7 +77,7 @@ export default function Changelog() {
                                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                                     </Link>
                                 )}
-                            </m.li>
+                            </li>
                         ))}
                     </ol>
 
@@ -86,7 +85,7 @@ export default function Changelog() {
                         Releases before {RELEASES[RELEASES.length - 1].version} were never written
                         down, so this history starts there rather than guessing at it.
                     </p>
-                </m.div>
+                </div>
             </div>
         </>
     );

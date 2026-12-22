@@ -1,4 +1,3 @@
-import { m } from 'framer-motion';
 import ArticleSEO from '../../components/ArticleSEO';
 import ArticleFooter from '../../components/ArticleFooter';
 import { useEntrance } from '../../hooks/useEntrance';
@@ -14,7 +13,7 @@ export default function BoostProductivity() {
                 publishDate="2026-02-15"
                 url="https://www.dynamicnotch.tech/blog/boost-productivity"
             />
-            <m.article
+            <article
                 {...entrance({ duration: 0.6 })}
                 className="prose prose-invert prose-lg max-w-none"
             >
@@ -34,7 +33,7 @@ export default function BoostProductivity() {
                 <section>
                     <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">The Cost of Context Switching</h2>
                     <p className="text-[var(--color-text-secondary)] leading-relaxed mb-6">
-                        Every time you stop writing code, designing, or drafting an email just to open the Spotify app, wait for it to load, and hit next; you break your flow state. Human attention is fragile; reclaiming focus after a minor interruption takes an average of 20 minutes. The Dynamic Notch was built specifically to eliminate these micro interruptions.
+                        Every time you stop writing code, designing, or drafting an email just to open the Spotify app, wait for it to load, and hit next; you lose your place. Dynamic Notch was built to make those small errands smaller.
                     </p>
 
                     <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">Centralized Access Point</h2>
@@ -44,8 +43,8 @@ export default function BoostProductivity() {
 
                     <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">Key Productivity Wins</h2>
                     <ul className="list-disc pl-6 text-[var(--color-text-secondary)] leading-relaxed space-y-4 mb-6">
-                        <li><strong>The File Drop Tray:</strong> One of our most raved-about features. Instead of cluttering your desktop with temporary screenshots or assets, just drag them straight up to the notch. When you need them in Figma or Photoshop five minutes later, drag them right back down. Seamless.</li>
-                        <li><strong>Built-in Pomodoro/Timers:</strong> You no longer need a bulky third-party app to run focus sessions. The notch handles visually stunning countdown animations right in your peripheral vision, ensuring you stay on task without being overbearing.</li>
+                        <li><strong>The File Drop Tray:</strong> Instead of cluttering your desktop with temporary screenshots or assets, just drag them straight up to the notch. When you need them in Figma or Photoshop five minutes later, drag them right back down. Seamless.</li>
+                        <li><strong>A timer beside the camera:</strong> Type 25 and press start. The time left stays next to the camera while you work, and a sound tells you when it is done.</li>
                     </ul>
 
                     <h2 className="text-2xl font-semibold mt-10 mb-4 text-white">Spatially Intuitive</h2>
@@ -53,7 +52,7 @@ export default function BoostProductivity() {
                         Your eye naturally gravitates toward the center of your screen. Utilizing the top center creates a spatially intuitive anchor point. It’s always there, always ready, and always out of the way when you don’t need it. With Dynamic Notch, you simply get more work done.
                     </p>
                 </section>
-            </m.article>
+            </article>
             <ArticleFooter currentId="boost-productivity" />
         </div>
     );

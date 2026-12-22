@@ -1,87 +1,49 @@
-import { Link } from 'react-router-dom';
-import { COMPETITORS, COMPARISON_CHECKED_LABEL } from '../data/competitors.js';
+import { COMPARISON_CHECKED_LABEL, COMPETITORS } from '../data/competitors.js';
+
+const HEAD = 'px-4 py-3 font-semibold';
+const CELL = 'px-4 py-4 align-top text-[var(--color-text-secondary)]';
 
 /**
- * The category at a glance, as a real `<table>`.
- *
- * A genuine table rather than a grid of divs, because this is the block an answer engine
- * lifts when someone asks "which Mac notch app should I buy". Rows carry `<th scope>` so
- * the relationship between an app and its price survives being pulled out of the page.
- *
- * Deliberately six columns rather than the forty-row checkmark matrix the rival roundups
- * run. Those matrices assert feature-by-feature knowledge of six competitors that nobody
- * has actually verified, and a single wrong cell discredits the whole page. Everything
- * here is either read off the developer's own site or openly marked approximate.
+ * The category as a real table. Only facts a reader can check on the maker's own page:
+ * no forty-row tick matrix, because one wrong tick makes the whole page worthless.
  */
 export default function ComparisonTable() {
+  const notes = COMPETITORS.flatMap((app) => ('priceNote' in app && app.priceNote ? [{ name: app.name, note: app.priceNote }] : []));
+
   return (
     <figure className="my-10">
-      <div className="overflow-x-auto rounded-2xl border border-white/10 bg-white/[0.02]">
-        <table className="w-full min-w-[46rem] border-collapse text-left text-sm">
-          <caption className="sr-only">
-            Mac notch apps compared by price, pricing model, whether the source is open, and
-            what each one focuses on.
-          </caption>
+      <div className="overflow-x-auto rounded-2xl bg-[var(--color-surface)]">
+        <table className="w-full min-w-[52rem] border-collapse text-left text-[15px]">
+          <caption className="sr-only">Mac notch apps compared by price, trial, refund window, licence and macOS version</caption>
           <thead>
-            <tr className="border-b border-white/10 text-white">
-              <th scope="col" className="px-4 py-3 font-semibold">App</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Price</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Model</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Open source</th>
-              <th scope="col" className="px-4 py-3 font-semibold">Best for</th>
+            <tr>
+              {['App', 'Price', 'Trial', 'Refund', 'Open source', 'Needs', 'Best for'].map((label) => (
+                <th key={label} scope="col" className={HEAD}>{label}</th>
+              ))}
             </tr>
           </thead>
           <tbody>
             {COMPETITORS.map((app) => (
-              <tr
-                key={app.id}
-                className={`border-b border-white/5 last:border-0 ${
-                  app.self ? 'bg-white/[0.04]' : ''
-                }`}
-              >
-                <th scope="row" className="px-4 py-4 font-medium text-white">
-                  {app.self ? (
-                    <Link to="/" className="underline underline-offset-4 hover:text-white">
-                      {app.name}
-                    </Link>
-                  ) : (
-                    <a
-                      href={app.url}
-                      target="_blank"
-                      rel="noopener noreferrer nofollow"
-                      className="underline underline-offset-4 hover:text-white"
-                    >
-                      {app.name}
-                    </a>
+              <tr key={app.id} className={`border-t border-white/10 ${app.self ? 'bg-[var(--color-surface-raised)]' : ''}`}>
+                <th scope="row" className="whitespace-nowrap px-4 py-4 align-top font-semibold">
+                  {app.self ? app.name : (
+                    <a href={app.url} target="_blank" rel="noopener" className="underline decoration-white/30 underline-offset-4 hover:decoration-white">{app.name}</a>
                   )}
                 </th>
-                <td className="whitespace-nowrap px-4 py-4 text-[var(--color-text-secondary)]">
-                  {app.price}
-                  {!app.priceVerified && (
-                    <abbr
-                      title={app.priceNote}
-                      className="ml-1 cursor-help text-white/40 no-underline"
-                      aria-label="Approximate price, not verified at source"
-                    >
-                      *
-                    </abbr>
-                  )}
-                </td>
-                <td className="px-4 py-4 text-[var(--color-text-secondary)]">{app.priceModel}</td>
-                <td className="px-4 py-4 text-[var(--color-text-secondary)]">
-                  {app.openSource ? app.license ?? 'Yes' : 'No'}
-                </td>
-                <td className="px-4 py-4 text-[var(--color-text-secondary)]">{app.bestFor}</td>
+                <td className="px-4 py-4 align-top">{app.price}</td>
+                <td className={CELL}>{app.trial}</td>
+                <td className={CELL}>{app.refund}</td>
+                <td className={CELL}>{app.openSource ? `Yes${'license' in app ? `, ${app.license}` : ''}` : 'No'}</td>
+                <td className={CELL}>{app.minMacOS}</td>
+                <td className={CELL}>{app.bestFor}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <figcaption className="mt-3 text-xs leading-relaxed text-white/40">
-        Prices checked {COMPARISON_CHECKED_LABEL}. Figures marked{' '}
-        <span className="text-white/60">*</span> could not be confirmed on the developer&apos;s own
-        site and are what third-party roundups report, so treat them as approximate and check
-        before buying. Everything else was read at source.
+      <figcaption className="mt-4 text-sm leading-relaxed text-[var(--color-text-secondary)]">
+        Read on each maker’s own page on {COMPARISON_CHECKED_LABEL}. Prices change, so check before you pay.
+        {notes.map(({ name, note }) => ` ${name}: ${note}`)}
       </figcaption>
     </figure>
   );
