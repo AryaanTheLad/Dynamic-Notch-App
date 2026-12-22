@@ -1,7 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SectionHeading from './SectionHeading';
-import { FAQS } from '../data/product.js';
+import { FAQS, VERSION } from '../data/product.js';
 import { trackFaqOpened } from '../lib/analytics';
 
 /**
@@ -61,7 +61,7 @@ export default function FAQ() {
                         <Link to="/changelog" className={LINK}>
                             changelog
                         </Link>{' '}
-                        to see what shipped in 4.0.
+                        to see what shipped in {VERSION}.
                     </p>
                     <p>
                         Longer reads:{' '}

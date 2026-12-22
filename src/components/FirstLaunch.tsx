@@ -59,9 +59,9 @@ export default function FirstLaunch() {
                             Then turn off the parts you don't want.
                         </h3>
                         <p className="mt-3 text-sm font-light leading-relaxed text-[var(--color-text-secondary)]">
-                            Every module is a switch: media player, file tray, clipboard history,
-                            calendar, camera, weather, haptics, themes and which panel gets priority
-                            in the notch. A module you leave off never asks for a permission. The{' '}
+                            Every tab is a switch: media player, file tray, clipboard history,
+                            calendar, camera, weather and the rest. Drag them into the order you
+                            like, and pick what shows on Home. A module you leave off never asks for a permission. The{' '}
                             <Link
                                 to="/privacy"
                                 className="text-white underline decoration-white/30 transition-colors hover:decoration-white"
@@ -76,7 +76,7 @@ export default function FirstLaunch() {
                         {/* demo-4.0.mp4 @ 62.8s */}
                         <img
                             src="/shots/4.0/settings.webp"
-                            alt="Dynamic Notch 4.0 settings, on the Modules tab, with switches for Watch Downloads, Announce Downloads and the Weather Widget"
+                            alt="Dynamic Notch settings in version 4.0, on the Modules tab, with switches for Watch Downloads, Announce Downloads and the Weather Widget"
                             width={1320}
                             height={520}
                             loading="lazy"

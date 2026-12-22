@@ -599,7 +599,7 @@ const PAGES = [
   {
     route: '/privacy',
     title: 'Privacy Policy: Dynamic Notch',
-    description: 'What Dynamic Notch reads, what it stores and the only network calls it makes. Notes, clipboard history, files, calendar events and the camera never leave your Mac.',
+    description: 'What Dynamic Notch reads, what it stores and when it goes online. Notes, clipboard history, files, calendar events and the camera are never sent to us.',
     type: 'website'
   },
   {

@@ -10,7 +10,7 @@ export default function Privacy() {
         <>
             <SEO
                 title="Privacy Policy: Dynamic Notch"
-                description="What Dynamic Notch reads, what it stores and the only network calls it makes. Notes, clipboard history, files, calendar events and the camera never leave your Mac."
+                description="What Dynamic Notch reads, what it stores and when it goes online. Notes, clipboard history, files, calendar events and the camera are never sent to us."
             />
             <div className="mx-auto max-w-3xl px-6 pt-32 pb-20">
             <m.div
@@ -24,8 +24,8 @@ export default function Privacy() {
                     <p>
                         Dynamic Notch runs on your Mac. Notes, clipboard history, file tray contents,
                         calendar events and the camera preview stay on the machine and are never
-                        uploaded anywhere. The app collects no names, no email addresses and nothing
-                        that identifies you. This page sets out exactly what it does read, what it
+                        sent to us. The app collects no names, no email addresses and nothing that
+                        identifies you, unless you write to us. This page sets out exactly what it does read, what it
                         stores and the only times it touches the network.
                     </p>
 
@@ -33,13 +33,14 @@ export default function Privacy() {
                     <ul className="list-disc space-y-2 pl-6">
                         <li>
                             <strong className="text-white">Notes, clipboard history and the file tray.</strong>{' '}
-                            Stored locally. Files in the tray are referenced in place, not copied to a
+                            Stored locally, and in Apple Notes too if you connect it. Files in the tray are referenced in place, not copied to a
                             server. Clipboard entries from password managers are deliberately skipped.
                         </li>
                         <li>
                             <strong className="text-white">Calendar events.</strong> Read through
                             Apple&apos;s EventKit only if you switch the events module on and grant
-                            access. Titles and times are displayed in the notch and never transmitted.
+                            access. Titles and times are displayed in the notch and never sent to us. Events
+                            and reminders you add or change are saved in Apple Calendar and Reminders.
                         </li>
                         <li>
                             <strong className="text-white">Camera.</strong> The mirror shows a live
@@ -52,33 +53,63 @@ export default function Privacy() {
                         </li>
                     </ul>
 
-                    <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">3. The only network calls</h2>
+                    <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">3. When it goes online</h2>
                     <ul className="list-disc space-y-2 pl-6">
                         <li>
-                            <strong className="text-white">A one-time install signal.</strong> The first
-                            time you open the app it increments an install counter. The request carries
-                            the app version and nothing else.
+                            <strong className="text-white">A one-time install signal.</strong>{' '}
+                            The first time you open the app it
+                            increments an install counter. The request
+                            carries the app version and nothing else.
                         </li>
                         <li>
-                            <strong className="text-white">Weather lookups.</strong> If the weather
-                            module is on, your approximate location is used to fetch current conditions
-                            from Open-Meteo. No coordinate history is stored.
+                            <strong className="text-white">Updates and news from us.</strong>{' '}
+                            The app looks for a newer version, and reads
+                            a public file on this site with release news
+                            and known problems. Nothing about you or
+                            your Mac is sent.
                         </li>
                         <li>
-                            <strong className="text-white">Update checks.</strong> Sparkle fetches the
-                            public appcast feed to see whether a newer build exists.
+                            <strong className="text-white">Weather.</strong>{' '}
+                            Your approximate location, or the city you
+                            chose, is sent to Open-Meteo to fetch the
+                            forecast and air quality. We never see it
+                            and no history is kept.
+                        </li>
+                        <li>
+                            <strong className="text-white">Lyrics.</strong>{' '}
+                            When lyrics are shown, the title, artist,
+                            album and length of the song are sent to
+                            LRCLIB, an open lyrics database, to find the
+                            words.
+                        </li>
+                        <li>
+                            <strong className="text-white">Album art and Spotify playlists.</strong>{' '}
+                            Covers, playlists you add by link and their
+                            songs are fetched from Spotify. If you
+                            connect your own Spotify account, the sign-
+                            in is kept on your Mac.
+                        </li>
+                        <li>
+                            <strong className="text-white">Problem reports.</strong>{' '}
+                            Only when you write one and press Send. It
+                            goes to us through Formspree with your
+                            message, your email address if you give one,
+                            and technical details about the app and your
+                            Mac if you leave them switched on. You see
+                            everything before it is sent.
                         </li>
                     </ul>
                     <p className="mt-4">
-                        There is no analytics SDK, no advertising identifier and no account system. Your
+                        There is no analytics SDK, no advertising identifier and no account with us. Your
                         data is never sold, rented or shared with third parties or data brokers.
                     </p>
 
                     <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">4. Permissions</h2>
                     <p>
                         Every permission is tied to a module, and a module you leave switched off never
-                        asks for one. Location is for weather, calendar access is for events, and the
-                        camera is for the mirror. You can revoke any of them in System Settings at any
+                        asks for one. Location is for weather, calendar and reminders access is for
+                        events, the camera is for the mirror, and control of Spotify, Music or Notes
+                        is for playback and for keeping your notes in sync if you connect them. You can revoke any of them in System Settings at any
                         time, and the rest of the app carries on working.
                     </p>
 
@@ -87,8 +118,7 @@ export default function Privacy() {
                         Dynamic Notch is signed with an Apple Developer ID and notarized by Apple, which
                         means macOS verifies the binary before it runs and Apple has scanned it for
                         malware. It is built in Swift and SwiftUI on standard system frameworks, does
-                        not modify system files, and does not phone home beyond the three calls listed
-                        above.
+                        not modify system files, and does not go online for anything beyond the list above.
                     </p>
 
                     <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">6. Payments</h2>

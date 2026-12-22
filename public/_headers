@@ -49,3 +49,8 @@
 /urlicon.png
   ! Cache-Control
   Cache-Control: public, max-age=86400
+
+/announcements.json
+  ! Cache-Control
+  Cache-Control: public, max-age=60, must-revalidate
+  X-Robots-Tag: noindex

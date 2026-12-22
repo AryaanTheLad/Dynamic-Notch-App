@@ -87,7 +87,7 @@ export default function MacNotchApp() {
           </ul>
           <p className={P}>
             Plus a colour picker with WCAG contrast, a camera mirror, weather, the system HUD, a
-            download watcher, themes and a global shortcut. The{' '}
+            download watcher, a lock screen player, themes and keyboard shortcuts. The{' '}
             <Link to="/#features" className={LINK}>
               full list of sixteen is on the home page
             </Link>

@@ -1,0 +1,12 @@
+{
+  "announcements": [
+    {
+      "id": "2026-12-welcome-5",
+      "title": "Welcome to Dynamic Notch 5",
+      "body": "This is where we tell you about **new features**, fixes and known problems. New messages appear in the notch, and you can read them again at any time from the menu bar icon.\n\nFound something that is not right? Open Settings and choose **Report a problem**.",
+      "kind": "normal",
+      "publishedAt": "2026-12-21T09:00:00Z",
+      "minVersion": "5.0"
+    }
+  ]
+}

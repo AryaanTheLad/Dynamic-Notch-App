@@ -7,7 +7,7 @@ import {
     Command,
     Download,
     FolderOpen,
-    FolderSearch,
+    Lock,
     Palette,
     Pipette,
     Play,
@@ -51,7 +51,7 @@ const features: Feature[] = [
     {
         title: 'Media player',
         description:
-            'Artwork, track, scrubber and transport for whatever owns the system audio. Skip a song without raising Spotify, or scrub a video call recording without hunting for the window.',
+            'Artwork, scrubber and controls for Spotify and Apple Music. Follow the lyrics, pick a song from your playlists, or skip one, without raising the player.',
         icon: <Play className="h-5 w-5 text-emerald-300" />,
         span: 'lg:col-span-3',
         delay: 0.05,
@@ -67,7 +67,7 @@ const features: Feature[] = [
     {
         title: 'File tray',
         description:
-            'Drag files up into the notch and it opens to catch them. Walk to another app, drag them back out. Multiple files move as one batch, and the tray keeps them until you take them.',
+            'Drag files up into the notch and it opens to catch them. Walk to another app, drag them back out. Multiple files move as one batch, and you can preview or compress them on the way.',
         icon: <FolderOpen className="h-5 w-5 text-blue-300" />,
         span: 'lg:col-span-3',
         delay: 0.1,
@@ -99,7 +99,7 @@ const features: Feature[] = [
     {
         title: 'Quick notes',
         description:
-            'A scratch pad for the thought that disappears in ninety seconds. Type it without leaving the window you are in, and copy it back out with one click.',
+            'A scratch pad for the thought that disappears in ninety seconds. Type it without leaving the window you are in, and find it in Apple Notes if you connect it.',
         icon: <StickyNote className="h-5 w-5 text-purple-300" />,
         span: 'lg:col-span-2',
         delay: 0.2,
@@ -147,7 +147,7 @@ const features: Feature[] = [
     {
         title: 'Calendar and events',
         description:
-            'Your next meeting with the time left before it starts, and a Join button for Zoom, Meet, Teams, Webex and FaceTime. Switch to the month grid when you need the wider view.',
+            'Your events and reminders from Apple Calendar. Add, edit or delete them in the notch, and join Zoom, Meet, Teams, Webex and FaceTime meetings from there.',
         icon: <CalendarDays className="h-5 w-5 text-rose-300" />,
         span: 'lg:col-span-3',
         delay: 0.35,
@@ -173,7 +173,7 @@ const features: Feature[] = [
     {
         title: 'System HUD',
         description:
-            'Volume and brightness stop landing in the middle of your screen and appear in the notch instead, alongside this Mac’s battery and the level of connected AirPods, mice and keyboards.',
+            'Volume, brightness and headphone connections appear in the notch as they happen. Turn on Battery and it shows this Mac’s level, and your AirPods, mouse and keyboard, when nothing else is on.',
         icon: <SlidersHorizontal className="h-5 w-5 text-sky-300" />,
         span: 'lg:col-span-4',
         delay: 0.45,
@@ -190,7 +190,7 @@ const features: Feature[] = [
     {
         title: 'Weather',
         description:
-            'Live temperature and conditions in the bar itself. No panel to open, no widget to summon.',
+            'Now, the next hours and the ten days ahead, with air quality and the cities you save.',
         icon: <CloudSun className="h-5 w-5 text-cyan-300" />,
         span: 'lg:col-span-2',
         delay: 0.5,
@@ -227,8 +227,8 @@ const restIcons: Record<string, ReactNode> = {
     AirDrop: <Share2 className="h-4 w-4 text-blue-300" />,
     'Camera mirror': <Camera className="h-4 w-4 text-emerald-300" />,
     'Download watcher': <Download className="h-4 w-4 text-orange-300" />,
-    'Finder shortcut': <FolderSearch className="h-4 w-4 text-sky-300" />,
-    'Global shortcut': <Command className="h-4 w-4 text-violet-300" />,
+    'Lock screen player': <Lock className="h-4 w-4 text-sky-300" />,
+    'Keyboard shortcuts': <Command className="h-4 w-4 text-violet-300" />,
 };
 
 const shown = new Set(features.map((feature) => feature.title));
@@ -248,7 +248,7 @@ export default function Features() {
                             <span className="text-white/55">stop working to do.</span>
                         </>
                     }
-                    subtitle="Every screenshot below is a frame from Dynamic Notch 4.0 running on a real Mac. Nothing on this page is a mockup."
+                    subtitle="The screenshots below are frames from version 4.0 running on a real Mac. 5.0 does all of this with a new look."
                 />
 
                 <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-14 md:gap-5 lg:grid-cols-6">

@@ -91,7 +91,7 @@ export default function NotchNookAlternative() {
             calendar events with a Join button for Zoom, Meet, Teams, Webex and FaceTime, a colour
             picker reporting HEX, RGB, HSL and a Swift literal with the WCAG contrast ratio worked
             out, a camera mirror, weather, the volume and brightness HUD with Mac and AirPods
-            battery levels, a download watcher, a Finder shortcut, themes and a global shortcut.
+            battery levels, a download watcher, a lock screen player, themes and keyboard shortcuts.
           </p>
           <p className={P}>
             In practice that is a clipboard manager, a timer, a weather widget, a file shelf and a

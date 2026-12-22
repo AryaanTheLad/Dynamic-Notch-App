@@ -4,7 +4,7 @@ import SEO from '../components/SEO';
 import FaqSection from '../components/FaqSection';
 import { useEntrance } from '../hooks/useEntrance';
 import { H1, H2, P, UL, LEAD, LINK } from '../components/prose';
-import { PRICE, SHORTCUT, REQUIREMENTS, CHECKOUT_URL } from '../data/product.js';
+import { PRICE, REQUIREMENTS, CHECKOUT_URL } from '../data/product.js';
 import { trackCheckout } from '../lib/analytics';
 
 /**
@@ -89,8 +89,8 @@ export default function DynamicIslandForMac() {
           </p>
           <ul className={UL}>
             <li>
-              <strong>Playback control</strong> for whatever owns system audio, whether that is
-              Spotify, Apple Music, a YouTube tab or a video call, with artwork and a scrubber.
+              <strong>Playback control</strong> for Spotify and Apple Music, with artwork, a
+              scrubber, synced lyrics and your playlists.
             </li>
             <li>
               <strong>A file tray.</strong> Drag files up into the notch to park them, switch
@@ -127,7 +127,7 @@ export default function DynamicIslandForMac() {
           <p className={P}>
             It is signed with an Apple Developer ID and notarized by Apple, so it opens like any
             other Mac app, with no Gatekeeper warning and no right-click workaround. Hover the top
-            of the screen or press {SHORTCUT} and the notch expands.
+            of the screen and the notch expands.
           </p>
 
           <h2 className={H2}>Does it work without a notch?</h2>

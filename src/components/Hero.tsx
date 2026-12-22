@@ -225,7 +225,7 @@ export default function Hero() {
         </div>
 
         <p className="mt-4 text-center text-xs text-white/40">
-          Recorded on a MacBook running Dynamic Notch 4.0. Nothing here is a mockup.
+          Recorded on a MacBook running version 4.0. 5.0 has a new look.
         </p>
       </m.div>
     </section>
