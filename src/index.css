@@ -48,7 +48,7 @@
 }
 
 @layer base {
-  html { scroll-padding-top: 5rem; background: var(--color-bg-base); }
+  html { scroll-padding-top: 1.75rem; background: var(--color-bg-base); }
 
   body {
     background-color: var(--color-bg-base);

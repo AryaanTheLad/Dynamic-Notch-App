@@ -1,0 +1,5 @@
+# Files wrangler must never upload, even when they are in dist/.
+.DS_Store
+*.profraw
+# Withdrawn installer.
+/releases/5.0.1

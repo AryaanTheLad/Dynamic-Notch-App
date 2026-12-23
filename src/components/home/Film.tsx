@@ -1,67 +1,122 @@
-import { useRef, useState } from 'react';
-import { Play } from 'lucide-react';
-import BuyButton from '../BuyButton';
+import { useEffect, useRef, useState } from 'react';
+import { Volume2 } from 'lucide-react';
 import { DEMO_VIDEO } from '../../data/product.js';
 import { trackDemoPlayed } from '../../lib/analytics';
+import { joinTurns, leaveTurns } from '../../lib/turns';
 
-/** The film, downloaded only when someone asks for it, with a button for every scene. */
+/** Smaller files for the same picture. A browser that cannot play it takes the next source. */
+const HEVC = 'video/mp4; codecs="hvc1.2.4.L123.B0"';
+
+/**
+ * The film. A short silent preview plays by itself once it is properly on screen. The film
+ * is many times the size, so none of it is downloaded until somebody asks for it, with the
+ * play button or a scene. Reduced motion or data saving leaves a still picture instead.
+ */
 export default function Film() {
-  const video = useRef<HTMLVideoElement>(null);
-  const [started, setStarted] = useState(false);
+  const preview = useRef<HTMLVideoElement>(null);
+  const film = useRef<HTMLVideoElement>(null);
+  const [asked, setAsked] = useState(false);
+  /** The film has its first picture, so the preview can go. */
+  const [showing, setShowing] = useState(false);
   const [time, setTime] = useState(0);
 
-  function playFrom(seconds: number) {
-    const el = video.current;
+  useEffect(() => {
+    const el = showing ? film.current : preview.current;
+    const saveData = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
     if (!el) return;
-    if (!started) {
-      setStarted(true);
+    const still = saveData || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // The film is paused by us when it scrolls away, or by the visitor, who then keeps the last word.
+    let ours = false;
+    const watcher = new IntersectionObserver(
+      ([entry]) => {
+        if (!showing) {
+          if (entry.isIntersecting && !still) joinTurns(el);
+          else leaveTurns(el);
+        } else if (entry.isIntersecting && ours) {
+          void el.play().catch(() => {});
+          ours = false;
+        } else if (!entry.isIntersecting && !el.paused) {
+          ours = true;
+          el.pause();
+        }
+      },
+      { threshold: 0.45 },
+    );
+    watcher.observe(el);
+    return () => {
+      watcher.disconnect();
+      leaveTurns(el);
+    };
+  }, [showing]);
+
+  function playFrom(seconds: number) {
+    const el = film.current;
+    if (!el) return;
+    if (!asked) {
+      setAsked(true);
       trackDemoPlayed('film');
     }
-    // The first seek waits for the file to say how long it is.
-    if (el.readyState > 0) el.currentTime = seconds;
-    else el.addEventListener('loadedmetadata', () => (el.currentTime = seconds), { once: true });
+    // Before the file has loaded, this is where it will start.
+    el.currentTime = seconds;
+    setTime(seconds);
     void el.play().catch(() => {});
   }
 
   const scenes = DEMO_VIDEO.scenes;
-  const now = started ? scenes.filter((scene) => scene.at <= time + 0.05).at(-1) : undefined;
+  const now = asked ? scenes.filter((scene) => scene.at <= time + 0.05).at(-1) : undefined;
 
   return (
-    <section id="film" className="px-4 pb-16 md:px-6 md:pb-24">
+    <section id="film" className="px-4 pb-10 md:px-6 md:pb-12">
       <div className="mx-auto max-w-5xl">
-        <div className="relative overflow-hidden rounded-[22px] ring-1 ring-white/12 [aspect-ratio:16/10]">
+        <div className="relative overflow-hidden rounded-[22px] ring-1 ring-white/12 bg-black [aspect-ratio:16/9]">
           <video
-            ref={video}
+            ref={film}
             className="h-full w-full"
-            poster={DEMO_VIDEO.poster}
-            controls={started}
+            controls={showing}
             playsInline
-            muted
             preload="none"
             width={DEMO_VIDEO.width}
             height={DEMO_VIDEO.height}
+            onPlaying={() => setShowing(true)}
             onTimeUpdate={(event) => setTime(event.currentTarget.currentTime)}
-            aria-label="Dynamic Notch 5.0 opening from the MacBook notch: home, lyrics, files, calendar, weather, notes, clipboard, colour, timer, volume, lock screen and themes"
+            aria-label="Dynamic Notch 5.1 in motion: the notch opening, music and lyrics, the file tray with convert, compress and AirDrop, clipboard, calendar, weather, notes, colour, timer, volume, lock screen and themes"
           >
+            <source src={DEMO_VIDEO.srcSmallHevc} type={HEVC} media="(max-width: 767px)" />
             <source src={DEMO_VIDEO.srcSmall} type="video/mp4" media="(max-width: 767px)" />
+            <source src={DEMO_VIDEO.srcHevc} type={HEVC} />
             <source src={DEMO_VIDEO.src} type="video/mp4" />
           </video>
-          {!started && (
-            <button
-              type="button"
-              onClick={() => playFrom(0)}
-              className="group absolute inset-0 grid place-items-center pt-[22%]"
-              aria-label="Play the film, 56 seconds"
-            >
-              <span className="flex h-16 items-center gap-3 rounded-full bg-black/55 pl-6 pr-7 text-lg font-semibold backdrop-blur-xl transition-transform group-hover:scale-105">
-                <Play className="h-5 w-5 fill-current" aria-hidden="true" />
-                Play, 56 seconds
-              </span>
-            </button>
+          {!showing && (
+            <>
+              <video
+                ref={preview}
+                className="absolute inset-0 h-full w-full"
+                poster={DEMO_VIDEO.poster}
+                muted
+                playsInline
+                preload="none"
+                aria-hidden="true"
+                tabIndex={-1}
+              >
+                <source src={DEMO_VIDEO.previewHevc} type={HEVC} />
+                <source src={DEMO_VIDEO.preview} type="video/mp4" />
+              </video>
+              <button
+                type="button"
+                onClick={() => playFrom(0)}
+                className="group absolute inset-0 flex items-start justify-end p-3 md:p-5"
+                aria-label={`Play the film with sound, ${DEMO_VIDEO.seconds} seconds`}
+              >
+                <span className="flex h-8 items-center gap-1.5 rounded-full bg-white pl-2.5 pr-3 text-xs font-semibold text-[#1c1530] shadow-[0_8px_30px_rgba(0,0,0,0.45)] transition-transform group-hover:scale-105 md:h-14 md:gap-3 md:pl-5 md:pr-6 md:text-lg">
+                  <Volume2 className={`h-4 w-4 md:h-5 md:w-5 ${asked ? 'animate-pulse' : ''}`} aria-hidden="true" />
+                  {asked ? 'Loading' : 'Play with sound'}
+                </span>
+              </button>
+            </>
           )}
         </div>
 
-        <div className="mt-5 flex flex-wrap justify-center gap-1.5" role="group" aria-label="Jump to a scene">
+        <div className="mt-4 flex flex-wrap justify-center gap-1.5" role="group" aria-label="Jump to a scene">
           {scenes.map((scene) => (
             <button
               key={scene.label}
@@ -76,12 +131,9 @@ export default function Film() {
             </button>
           ))}
         </div>
-        <p className="mt-5 text-center text-sm text-[var(--color-text-secondary)]">
-          The real app, recorded with sample songs, events and files. No sound, nothing to turn down.
+        <p className="mt-3 text-center text-sm text-[var(--color-text-secondary)]">
+          Real app screens, with sample songs, events and files. It has music and fast cuts.
         </p>
-        <div className="mt-8 text-center">
-          <BuyButton placement="film" />
-        </div>
       </div>
     </section>
   );

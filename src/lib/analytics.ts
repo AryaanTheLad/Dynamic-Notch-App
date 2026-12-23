@@ -18,10 +18,11 @@ export type CtaPlacement =
   | 'footer'
   | 'article'
   | 'landing'
-  /* Home page only: inside the notch, after the film, after the 5.0 tour, the price table
-     and the bar that follows a phone visitor. */
+  /* Home page only: inside the notch, after the film (until 23 December 2026), after the
+     benefits, after the 4.0 and 5.0 comparison, and the bar that follows a phone visitor. */
   | 'notch'
   | 'film'
+  | 'features'
   | 'tour'
   | 'sticky';
 

@@ -1,7 +1,7 @@
 /**
  * Cloudflare Worker in front of the static site (see wrangler.jsonc, `run_worker_first`).
  *
- * Vercel handled three things at the edge that Workers static assets do not do on their
+ * Vercel handled four things at the edge that Workers static assets do not do on their
  * own, and losing them after the move is what this file puts back:
  *
  * 1. One canonical origin. Vercel 30x'd the apex and plain http to https://www. On
@@ -12,12 +12,18 @@
  * 3. `/api/install`, the app's install ping, which was a Vercel serverless function and
  *    has returned 404 since the move.
  *
+ * 4. Parts of a video. Static assets answer a `Range` request with the whole file, so a
+ *    jump to a later scene downloaded everything before it, and Safari, which insists on
+ *    ranges, could refuse to play the film.
+ *
  * It also takes the site's own conversion events (`/api/event`), replacing Vercel
  * Analytics, whose script 404s off Vercel.
  *
  * Everything else is passed straight to the static assets, so `_headers`, `_redirects`
  * and the 404 page keep working exactly as before.
  */
+
+import VIDEO_SIZES from '../dist-ssr/video-sizes.json';
 
 const CANONICAL_HOST = 'www.dynamicnotch.tech';
 const CANONICAL_ORIGIN = `https://${CANONICAL_HOST}`;
@@ -167,6 +173,66 @@ async function handleEvent(request, env) {
   return new Response(null, { status: 204 });
 }
 
+const VIDEO_BLOCK = 1024 * 1024;
+
+/**
+ * Answers a `Range` request for a video with just the bytes that were asked for. Anything
+ * unusual (several ranges, a changed file) gets the whole file, which is always allowed.
+ *
+ * The size comes from the build (scripts/prerender.js), because the assets binding does not
+ * tell the Worker how long a file is.
+ */
+function videoPart(request, response) {
+  const size = VIDEO_SIZES[new URL(request.url).pathname];
+  if (response.status !== 200 || !size) return response;
+
+  const headers = new Headers(response.headers);
+  headers.set('Accept-Ranges', 'bytes');
+  const whole = () => new Response(response.body, { status: 200, headers });
+
+  const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') ?? '');
+  const ifRange = request.headers.get('If-Range');
+  if (request.method !== 'GET' || !range || (!range[1] && !range[2])) return whole();
+  if (ifRange && ifRange !== headers.get('ETag')) return whole();
+
+  // "bytes=-500" is the last 500 bytes, "bytes=500-" is everything from 500 on.
+  const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+  const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+  if (start > end) {
+    response.body?.cancel();
+    return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  }
+
+  headers.set('Content-Range', `bytes ${start}-${end}/${size}`);
+  headers.set('Content-Length', String(end - start + 1));
+  if (start === 0 && end === size - 1) return new Response(response.body, { status: 206, headers });
+
+  // Read in large blocks. The small ones a plain reader gives make a late jump thousands of
+  // steps, and the free plan allows a request 10 ms of processor time.
+  const reader = response.body.getReader({ mode: 'byob' });
+  let at = 0;
+  const part = new ReadableStream({
+    async pull(controller) {
+      for (;;) {
+        const want = Math.min(VIDEO_BLOCK, end + 1 - at);
+        const { value } = await reader.readAtLeast(want, new Uint8Array(want));
+        if (!value?.byteLength) return controller.close();
+        const from = Math.max(0, start - at);
+        at += value.byteLength;
+        if (from < value.byteLength) controller.enqueue(value.subarray(from));
+        if (at > end) {
+          controller.close();
+          return reader.cancel();
+        }
+        if (from < value.byteLength) return;
+      }
+    },
+    cancel: (reason) => reader.cancel(reason),
+  });
+  // A stream of a known length, so the reply says how long it is. Some players insist on that.
+  return new Response(part.pipeThrough(new FixedLengthStream(end - start + 1)), { status: 206, headers });
+}
+
 export default {
   /**
    * @param {Request} request
@@ -202,7 +268,8 @@ export default {
       return redirect(`${url.pathname.replace(/\/+$/, '')}${url.search}`);
     }
 
-    const response = await env.ASSETS.fetch(request);
+    const asset = await env.ASSETS.fetch(request);
+    const response = url.pathname.endsWith('.mp4') ? videoPart(request, asset) : asset;
 
     // Preview and *.workers.dev hosts serve the same pages; keep them out of the index
     // so they can never compete with the real site.

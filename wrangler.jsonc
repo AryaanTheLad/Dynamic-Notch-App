@@ -9,9 +9,22 @@
     "binding": "ASSETS",
     "not_found_handling": "404-page",
     "html_handling": "drop-trailing-slash",
-    // The Worker has to see every request, or the apex and http:// copies of the site
-    // keep being served straight from assets.
-    "run_worker_first": true
+    // The Worker has to see every page, or the apex and http:// copies of the site keep being
+    // served straight from assets. Files a page loads skip it: each Worker run counts towards
+    // the free plan's 100,000 a day, and plain files are free without limit. That also keeps
+    // app updates and downloads working if the limit is ever reached. Videos stay with the
+    // Worker, which sends the part a browser asks for.
+    "run_worker_first": [
+      "/*",
+      "!/assets/*",
+      "!/fonts/*",
+      "!/releases/*",
+      "!/appcast.xml",
+      "!/announcements.json",
+      "!/*.webp",
+      "!/*.png",
+      "!/*.jpg"
+    ]
   },
   // Conversion events and install pings. The dataset is created on first write.
   // Query it with the Analytics Engine SQL API (see README).

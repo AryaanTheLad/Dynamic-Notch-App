@@ -91,11 +91,12 @@ const VIDEO = {
   "@context": "https://schema.org",
   "@type": "VideoObject",
   "@id": `${SITE_URL}/#demo-video`,
-  "name": "Dynamic Notch 5.0: a tour of the new notch",
+  "name": "Dynamic Notch 5.1: the film",
   "description":
-    "Dynamic Notch 5.0 recorded with sample songs, events and files: the notch opening, synced " +
-    "lyrics, the file tray, calendar, weather, notes, clipboard history, the colour picker, a " +
-    "timer, the volume display, music on the lock screen and the themes.",
+    "Dynamic Notch 5.1 in 72 seconds, with sample songs, events and files: the notch opening, " +
+    "synced lyrics, the file tray with convert, compress and AirDrop, clipboard history, " +
+    "calendar, weather, notes, the colour picker, a timer, the volume display, music on the " +
+    "lock screen and the seven themes.",
   "thumbnailUrl": `${SITE_URL}${DEMO_VIDEO.poster}`,
   "contentUrl": `${SITE_URL}${DEMO_VIDEO.src}`,
   "encodingFormat": "video/mp4",
@@ -887,6 +888,15 @@ async function main() {
 
   fs.writeFileSync(path.join(DIST_DIR, 'llms.txt'), buildLlmsTxt(), 'utf-8');
   console.log('Generated llms.txt');
+
+  // For worker/index.js, which needs a video's size to send part of it. Not in dist, so not public.
+  const videoSizes = Object.fromEntries(
+    fs.readdirSync(DIST_DIR, { recursive: true })
+      .filter((file) => file.endsWith('.mp4'))
+      .map((file) => [`/${file.split(path.sep).join('/')}`, fs.statSync(path.join(DIST_DIR, file)).size]),
+  );
+  fs.writeFileSync(path.join(path.dirname(SSR_ENTRY_PATH), 'video-sizes.json'), JSON.stringify(videoSizes), 'utf-8');
+  console.log(`Generated video-sizes.json with ${Object.keys(videoSizes).length} videos`);
 
   console.log('Pre-rendering completed successfully!');
 }

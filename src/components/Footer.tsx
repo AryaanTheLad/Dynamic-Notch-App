@@ -58,20 +58,20 @@ export default function Footer() {
   const { pathname } = useLocation();
 
   return (
-    <footer className="mt-10 bg-[#0A0714] px-5 pb-24 pt-16 md:px-6 md:pb-10 md:pt-24">
+    <footer className="mt-4 bg-[#0A0714] px-5 pb-24 pt-12 md:px-6 md:pb-8 md:pt-14">
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col items-center text-center">
           <Buddy className="w-44" />
-          <h2 className="mt-8 text-[2.1rem] font-semibold leading-[1.06] tracking-[-0.035em] md:text-[3.25rem]">
+          <h2 className="mt-6 text-[2.1rem] font-semibold leading-[1.06] tracking-[-0.035em] md:text-[3.25rem]">
             Give your notch a job
           </h2>
-          <BuyButton placement="footer" page={pathname.slice(1)} size="lg" className="mt-8" />
+          <BuyButton placement="footer" page={pathname.slice(1)} size="lg" className="mt-6" />
           <p className="mt-5 max-w-md text-sm leading-relaxed text-[var(--color-text-secondary)]">
             {PRICE.display} once. {REQUIREMENTS.minMacOSLabel}, {REQUIREMENTS.architecture}. {REFUND_POLICY}
           </p>
         </div>
 
-        <div className="mt-20 grid gap-10 border-t border-white/10 pt-12 sm:grid-cols-3">
+        <div className="mt-12 grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-3">
           {GROUPS.map((group) => (
             <nav key={group.title} aria-label={group.title}>
               <h2 className="mb-2 font-semibold">{group.title}</h2>

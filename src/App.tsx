@@ -48,7 +48,12 @@ function ScrollToTop() {
     if (hash) {
       // The section may still be lazy-loading, so retry on the next frame.
       const target = () => document.querySelector(hash);
-      const scroll = () => target()?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const scroll = () => {
+        const el = target();
+        // A link to the spec sheet should not land on a closed one.
+        if (el instanceof HTMLDetailsElement) el.open = true;
+        el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      };
       if (target()) scroll();
       else requestAnimationFrame(() => requestAnimationFrame(scroll));
       return;

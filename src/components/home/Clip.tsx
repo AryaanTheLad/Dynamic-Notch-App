@@ -1,9 +1,15 @@
 import { useEffect, useRef } from 'react';
+import { joinTurns, leaveTurns } from '../../lib/turns';
 
-type ClipProps = { name: string; label: string };
+type ClipProps = {
+  name: string;
+  label: string;
+  /** Inside a card that already has its own corners. */
+  flush?: boolean;
+};
 
-/** A short silent loop that loads and plays only while it is on screen. */
-export default function Clip({ name, label }: ClipProps) {
+/** A short silent clip that loads and plays only while it is on screen, in turn with any other. */
+export default function Clip({ name, label, flush = false }: ClipProps) {
   const ref = useRef<HTMLVideoElement>(null);
 
   useEffect(() => {
@@ -11,25 +17,27 @@ export default function Clip({ name, label }: ClipProps) {
     if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const watcher = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) void el.play().catch(() => {});
-        else el.pause();
+        if (entry.isIntersecting) joinTurns(el);
+        else leaveTurns(el);
       },
       { threshold: 0.35 },
     );
     watcher.observe(el);
-    return () => watcher.disconnect();
+    return () => {
+      watcher.disconnect();
+      leaveTurns(el);
+    };
   }, []);
 
   return (
     <video
       ref={ref}
-      className="shot"
+      className={flush ? 'block h-auto w-full' : 'shot'}
       src={`/shots/5.0/clip-${name}.mp4`}
       poster={`/shots/5.0/clip-${name}.webp`}
       width={960}
       height={540}
       muted
-      loop
       playsInline
       preload="none"
       aria-label={label}

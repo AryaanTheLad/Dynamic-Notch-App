@@ -25,12 +25,12 @@ export default function Themes() {
   }
 
   return (
-    <section id="themes" className="px-5 py-16 md:px-6 md:py-24">
+    <section id="themes" className="px-5 py-9 md:px-6 md:py-12">
       <div className="mx-auto max-w-4xl">
         <SectionHeading title="Pick a theme. Then look up.">
           Seven for the open notch, and the closed one can wear its own. Two take their colour from your album cover.
         </SectionHeading>
-        <div className="mt-12 grid grid-cols-3 gap-x-2 gap-y-6 sm:grid-cols-7" role="group" aria-label="Themes">
+        <div className="mt-8 grid grid-cols-3 gap-x-2 gap-y-6 sm:grid-cols-7" role="group" aria-label="Themes">
           {THEMES.map((theme) => (
             <button
               key={theme.name}

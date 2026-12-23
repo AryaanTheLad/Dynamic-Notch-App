@@ -17,7 +17,7 @@ export default function LandingCta({ page, title = 'Put it on your own notch' }:
       <p className="mb-6 mt-3 leading-relaxed text-[var(--color-text-secondary)]">
         Dynamic Notch has {FEATURES.length} features for {PRICE.display}, once. No subscription, and {REFUND_SHORT.toLowerCase()}.{' '}
         {REQUIREMENTS.minMacOSLabel} on Apple Silicon. The notch at the top of this page is a small working copy, and{' '}
-        <Link to="/#film" className={LINK}>the 56 second film</Link> shows the real one.
+        <Link to="/#film" className={LINK}>the 72 second film</Link> shows the real one.
       </p>
       <BuyButton placement="landing" page={page} />
     </aside>

@@ -12,7 +12,9 @@ npm run indexnow   # after a content deploy: ping Bing/IndexNow with every sitem
 
 ## Hosting (Cloudflare)
 
-- `wrangler.jsonc` serves `dist/` and runs `worker/index.js` in front of every request.
+- `wrangler.jsonc` serves `dist/` and runs `worker/index.js` in front of every page and video.
+  Images, scripts, fonts, downloads and `appcast.xml` skip it (`run_worker_first`), so they do
+  not use the free plan's 100,000 Worker requests a day.
 - The Worker redirects `dynamicnotch.tech` and `http://` to `https://www.dynamicnotch.tech`
   (301), turns trailing-slash URLs into 301s, and handles `/api/install` (the app's install
   ping) and `/api/event` (site conversion events).

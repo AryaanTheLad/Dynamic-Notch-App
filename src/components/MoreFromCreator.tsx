@@ -4,7 +4,7 @@ import { trackSisterApp } from '../lib/analytics';
 /** Cross-promotion for the creator's other Mac app. */
 export default function MoreFromCreator() {
   return (
-    <section className="px-5 pb-16 pt-4 md:px-6">
+    <section className="px-5 pb-8 md:px-6">
       <a
         href="https://www.wetype.tech"
         target="_blank"

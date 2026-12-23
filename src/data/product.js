@@ -120,35 +120,46 @@ export const HOME_META = {
 export const SHORTCUT = '⌃⌥⌘N';
 
 /**
- * The film: the real 5.0 app, recorded with sample songs, events and files, captions added
- * while recording. It has no sound. New films need new filenames, because `_headers` lets
- * browsers keep an .mp4 for a year.
+ * The film: real 5.1 app screens with sample songs, events and files, cut to music. It has
+ * sound. New films need new filenames, because `_headers` lets browsers keep a film for a
+ * year, and each file has to stay under Cloudflare's 25 MiB limit.
  */
 export const DEMO_VIDEO = {
-  src: '/demo-5.0.mp4',
-  /** 960x600 at 30 fps (1 MB against 2.5 MB), served below 768px wide. */
-  srcSmall: '/demo-5.0-small.mp4',
-  poster: '/demo-poster-5.0.webp',
+  /** 1920x1080 H.264, which everything plays. */
+  src: '/demo-5.1.mp4',
+  /** The same picture in HEVC, for the browsers that can play it, Safari and Chrome on a Mac among them. */
+  srcHevc: '/demo-5.1-hevc.mp4',
+  /** 960x540 at 30 fps, served below 768px wide. */
+  srcSmall: '/demo-5.1-small.mp4',
+  srcSmallHevc: '/demo-5.1-small-hevc.mp4',
+  /** A few silent seconds that play by themselves, so a visitor who does not press play downloads very little. */
+  preview: '/demo-5.1-preview.mp4',
+  previewHevc: '/demo-5.1-preview-hevc.mp4',
+  poster: '/demo-poster-5.1.webp',
   /** ISO 8601, for schema.org VideoObject. */
-  duration: 'PT56S',
-  width: 1440,
-  height: 900,
+  duration: 'PT1M12S',
+  seconds: 72,
+  width: 1920,
+  height: 1080,
   /** Google wants a full datetime with an offset here, not a bare date. */
-  uploadDate: '2026-12-22T12:00:00+05:00',
+  uploadDate: '2026-12-23T15:00:00+05:00',
   /** Seconds into the film where each scene starts. */
   scenes: [
-    { label: 'Hover', at: 4.6 },
-    { label: 'Lyrics', at: 9 },
-    { label: 'Files', at: 13 },
-    { label: 'Calendar', at: 18 },
-    { label: 'Weather', at: 22 },
-    { label: 'Notes', at: 25 },
-    { label: 'Clipboard', at: 28 },
-    { label: 'Colour', at: 31 },
-    { label: 'Timer', at: 34 },
-    { label: 'Volume', at: 38 },
-    { label: 'Lock screen', at: 41.6 },
-    { label: 'Themes', at: 46.6 },
+    { label: 'Hover', at: 0 },
+    { label: 'Music', at: 3.8 },
+    { label: 'Lyrics', at: 5.9 },
+    { label: 'File tray', at: 11.4 },
+    { label: 'Convert', at: 18.9 },
+    { label: 'Compress', at: 26.5 },
+    { label: 'AirDrop', at: 28.2 },
+    { label: 'Clipboard', at: 30.1 },
+    { label: 'Calendar', at: 34 },
+    { label: 'Weather', at: 37.6 },
+    { label: 'Notes', at: 41.5 },
+    { label: 'Colour', at: 43.4 },
+    { label: 'Timer', at: 45.1 },
+    { label: 'Lock screen', at: 48.9 },
+    { label: 'Themes', at: 56.2 },
   ],
 };
 

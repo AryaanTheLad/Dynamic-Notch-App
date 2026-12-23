@@ -6,8 +6,8 @@ import Notch from './notch/Notch';
 import { PRICE } from '../data/product.js';
 
 const LINKS = [
-  { to: '/#new', label: 'What’s new' },
   { to: '/#features', label: 'Features' },
+  { to: '/#new', label: 'What’s new' },
   { to: '/#pricing', label: 'Price' },
 ];
 
