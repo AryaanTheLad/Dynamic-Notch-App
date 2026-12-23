@@ -30,6 +30,7 @@ const REDIRECTS = new Map([
   ['/blog/intro', '/blog/why-dynamic-island-mac'],
   ['/blog/versionupdate', '/blog/versionUpdate'],
   ['/download', '/'],
+  ['/refunds', '/refund'],
   ['/index.html', '/'],
 ]);
 

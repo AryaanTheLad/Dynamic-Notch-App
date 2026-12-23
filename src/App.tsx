@@ -31,6 +31,7 @@ const NativeSwiftApp = lazy(() => import('./pages/blog/NativeSwiftApp'));
 const PowerUserHacks = lazy(() => import('./pages/blog/PowerUserHacks'));
 const Privacy = lazy(() => import('./pages/Privacy'));
 const Terms = lazy(() => import('./pages/Terms'));
+const Refund = lazy(() => import('./pages/Refund'));
 const Contact = lazy(() => import('./pages/Contact'));
 const Changelog = lazy(() => import('./pages/Changelog'));
 const NotFound = lazy(() => import('./pages/NotFound'));
@@ -111,6 +112,7 @@ export function AppShell() {
               <Route path="/blog/versionUpdate" element={<VersionUpdate />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/terms" element={<Terms />} />
+              <Route path="/refund" element={<Refund />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/changelog" element={<Changelog />} />
               <Route path="*" element={<NotFound />} />

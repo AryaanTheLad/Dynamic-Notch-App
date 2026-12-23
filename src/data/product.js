@@ -73,6 +73,10 @@ export const PRICE = {
 
 /** Set by the owner on 22 December 2026: a refund on request within this many days of buying. */
 export const REFUND_DAYS = 3;
+export const REFUND_LAST_UPDATED_LABEL = '23 December 2026';
+
+/** Shown on the refund page, and to buyers on receipts. Must be an inbox someone reads. */
+export const SUPPORT_EMAIL = 'dynamicnotchofficial@gmail.com';
 export const REFUND_SHORT = `Money back within ${REFUND_DAYS} days`;
 export const REFUND_POLICY =
   `Not for you? Email us within ${REFUND_DAYS} days of buying and you get your money back. LemonSqueezy handles the payment.`;

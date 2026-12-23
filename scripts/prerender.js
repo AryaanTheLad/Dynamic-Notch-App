@@ -5,6 +5,7 @@ import {
   SITE_URL,
   VERSION,
   REQUIREMENTS,
+  REFUND_DAYS,
   FEATURES,
   FAQS,
   PRICE,
@@ -556,6 +557,13 @@ const PAGES = [
     title: 'Terms of Service: Dynamic Notch',
     description: 'Read the terms of service governing the download, license, and usage of the Dynamic Notch macOS application.',
     type: 'website'
+  },
+  {
+    route: '/refund',
+    title: 'Refund Policy: Dynamic Notch',
+    description: `Ask within ${REFUND_DAYS} days of buying Dynamic Notch and you get your money back. How to ask, and what to include.`,
+    type: 'website',
+    lastmod: '2026-12-23'
   },
   {
     route: '/contact',

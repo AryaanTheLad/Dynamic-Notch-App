@@ -41,6 +41,7 @@ const GROUPS: { title: string; links: [string, string][] }[] = [
       ['/contact', 'Contact'],
       ['/privacy', 'Privacy'],
       ['/terms', 'Terms'],
+      ['/refund', 'Refunds'],
     ],
   },
 ];
