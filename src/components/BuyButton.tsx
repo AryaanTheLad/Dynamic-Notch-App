@@ -24,7 +24,7 @@ export default function BuyButton({ placement, page, size = 'md', children, clas
       href={CHECKOUT_URL}
       target="_blank"
       rel="noopener noreferrer"
-      onClick={(event) => trackCheckout(placement, page ? { page } : {}, event)}
+      onClick={() => trackCheckout(placement, page ? { page } : {})}
       className={`buy ${SIZES[size]} ${className}`}
     >
       {children ?? `Buy for ${PRICE.display}`}

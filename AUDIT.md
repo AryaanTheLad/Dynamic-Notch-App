@@ -11,7 +11,7 @@ against production, not inferred. Work phases in order; each phase is independen
 - Production serves from `https://www.dynamicnotch.tech`; apex `dynamicnotch.tech` 307s to it
 - `scripts/prerender.js` runs post-build and writes per-route `index.html` files with meta + JSON-LD only (no body HTML)
 - Real system requirements (per `public/appcast.xml`): **macOS 14.6+, Apple Silicon**
-- Real price: **$5.99** one-time (LemonSqueezy), pay-what-you-want above that
+- Real price: **$5.99** one-time (sold through Kelviq since December 2026; Lemon Squeezy was the previous payment provider)
 - App **is signed and notarized** by Apple (confirmed by the owner, 12 Aug 2026) — the earlier "not notarized" copy has been removed sitewide
 
 ## How to use this doc
@@ -298,7 +298,7 @@ After each phase, run `npm run build` and confirm it succeeds before committing.
       site has none, and competitors are priced $19.90–$25 against this product's $5.99.
 
 - [x] **M-09 / M-10 / M-11 — Complete the schema.** Add `Organization`, `Person` (with `sameAs`
-      links to the real X, GitHub and LemonSqueezy profiles), `WebSite`, and `BreadcrumbList`.
+      links to the real X, GitHub and Lemon Squeezy (previous payment provider) profiles), `WebSite`, and `BreadcrumbList`.
       Add `dateModified`, `image`, `publisher`, `mainEntityOfPage` to `BlogPosting` in
       `src/components/ArticleSEO.tsx`. Add `availability`, `url`, `priceValidUntil` to `Offer`, and
       `softwareVersion`, `downloadUrl`, `fileSize`, `screenshot` to `SoftwareApplication`.

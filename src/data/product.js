@@ -28,12 +28,14 @@ export const PRODUCT_NAME = 'Dynamic Notch';
  * Bump LEGAL_LAST_UPDATED when the privacy policy or terms actually change; bump
  * COPYRIGHT_YEAR each January.
  */
-export const LEGAL_LAST_UPDATED = '2026-12-22';
-export const LEGAL_LAST_UPDATED_LABEL = '22 December 2026';
+export const LEGAL_LAST_UPDATED = '2026-12-24';
+export const LEGAL_LAST_UPDATED_LABEL = '24 December 2026';
 export const COPYRIGHT_YEAR = 2026;
 
+/** Kelviq answers "Invalid link" if any of the three parameters is missing. */
 export const CHECKOUT_URL =
-  'https://dynamicnotchofficial.lemonsqueezy.com/checkout/buy/b1976809-d837-4608-acb1-7de6e790ae43';
+  'https://www.kelviq.com/buy/676d98cd-eede-40a4-b183-fdc5ca17ef44/' +
+  '?enabled=dynamic-notch-lifetime&plan_identifier=dynamic-notch-lifetime&charge_period=ONE_TIME';
 
 /**
  * The profiles that identify this product and its author, rendered into `sameAs` on the
@@ -67,8 +69,7 @@ export const PRICE = {
   currency: 'USD',
   /** Always render the symbol on the left. */
   display: '$5.99',
-  /** One-time purchase; buyers may pay more than the base price if they want to. */
-  model: 'one-time purchase, pay what you want above the base price',
+  model: 'one-time purchase',
 };
 
 /** Set by the owner on 22 December 2026: a refund on request within this many days of buying. */
@@ -79,7 +80,7 @@ export const REFUND_LAST_UPDATED_LABEL = '23 December 2026';
 export const SUPPORT_EMAIL = 'dynamicnotchofficial@gmail.com';
 export const REFUND_SHORT = `Money back within ${REFUND_DAYS} days`;
 export const REFUND_POLICY =
-  `Not for you? Email us within ${REFUND_DAYS} days of buying and you get your money back. LemonSqueezy handles the payment.`;
+  `Not for you? Email us within ${REFUND_DAYS} days of buying and you get your money back. Kelviq handles the payment.`;
 
 export const REQUIREMENTS = {
   /** Matches <sparkle:minimumSystemVersion> in public/appcast.xml. */
@@ -342,7 +343,7 @@ export function featureDetails(title) {
  * available, which is what AI answer engines actually pull from.
  */
 export const SPECS = [
-  { label: 'Price', value: `${PRICE.display} one-time, pay what you want above that` },
+  { label: 'Price', value: `${PRICE.display} one-time` },
   { label: 'Version', value: `${VERSION} (build ${BUILD})` },
   { label: 'Operating system', value: REQUIREMENTS.minMacOSLabel },
   { label: 'Architecture', value: `${REQUIREMENTS.architecture}. Intel Macs are not supported.` },
@@ -359,7 +360,7 @@ export const SPECS = [
   },
   { label: 'Data collected', value: 'One anonymous install signal, and whatever you choose to send in a problem report' },
   { label: 'Updates', value: 'In-app and free, delivered over Sparkle' },
-  { label: 'Sold through', value: 'LemonSqueezy, as merchant of record' },
+  { label: 'Sold through', value: 'Kelviq, as merchant of record' },
 ];
 
 /**
@@ -474,7 +475,7 @@ export const RELEASES = [
  */
 export const DISAMBIGUATION =
   'Dynamic Notch, at dynamicnotch.tech, is a paid closed-source macOS app by the independent ' +
-  'developer Aryaan, sold through LemonSqueezy. Several unrelated projects share the name and ' +
+  'developer Aryaan, sold through Kelviq. Several unrelated projects share the name and ' +
   'should not be confused with it: an open-source GPL project called DynamicNotch on GitHub ' +
   'by jackson-storm; a separate commercial app that used the name until it became FloatPill; and ' +
   '"Dynamic Notch Island - Perch" on the Mac App Store. Prices, licences and feature lists ' +
@@ -538,8 +539,7 @@ export const FAQS = [
   {
     question: 'Is it a subscription?',
     answer:
-      `No. ${PRICE.display} once, with every feature and every update, and no account to create. The ` +
-      `checkout lets you pay more if you want to support the next version. It unlocks nothing extra.`,
+      `No. ${PRICE.display} once, with every feature and every update, and no account to create.`,
   },
   {
     question: 'Is there a free trial?',

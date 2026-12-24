@@ -35,7 +35,7 @@ export default function Pricing() {
               ))}
             </ul>
             <p className="mt-5 border-t border-white/15 pt-4 text-sm leading-relaxed text-white/80">
-              {REFUND_POLICY} You can pay more if you want to. It unlocks nothing, it just helps.
+              {REFUND_POLICY}
             </p>
           </div>
         </div>

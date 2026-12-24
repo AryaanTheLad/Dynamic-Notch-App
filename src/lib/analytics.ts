@@ -1,5 +1,4 @@
-import type { MouseEvent } from 'react';
-import { CHECKOUT_URL, PRICE } from '../data/product.js';
+import { PRICE } from '../data/product.js';
 
 /**
  * Where a checkout was started from. Every purchase CTA on the site reports one of
@@ -82,33 +81,10 @@ export function trafficSource(): string {
 }
 
 /**
- * The checkout URL with attribution attached as LemonSqueezy custom data. It shows up
- * on the order itself (Orders → order → Custom data, and in webhooks), which is the only
- * place a click can be tied to an actual payment.
+ * Call from a checkout link's onClick. The click is recorded here only: Kelviq's static
+ * link has no field for attribution, so it cannot be tied to the order itself.
  */
-export function checkoutUrlFor(placement: CtaPlacement, page = '') {
-  const url = new URL(CHECKOUT_URL);
-  url.searchParams.set('checkout[custom][placement]', placement);
-  url.searchParams.set(
-    'checkout[custom][page]',
-    page || (typeof window !== 'undefined' ? window.location.pathname : ''),
-  );
-  const source = trafficSource();
-  if (source) url.searchParams.set('checkout[custom][source]', source);
-  return url.toString();
-}
-
-/**
- * Call from a checkout link's onClick, passing the event. The server-rendered `href` stays
- * the plain checkout URL (so hydration matches and the link works with JS off); the
- * attributed URL is swapped in at click time, before the browser follows the link.
- */
-export function trackCheckout(
-  placement: CtaPlacement,
-  extra: Record<string, string> = {},
-  event?: MouseEvent<HTMLAnchorElement>,
-) {
-  if (event) event.currentTarget.href = checkoutUrlFor(placement, extra.page);
+export function trackCheckout(placement: CtaPlacement, extra: Record<string, string> = {}) {
   send('checkout_start', { placement, price: PRICE.amount, ...extra });
 }
 

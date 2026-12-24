@@ -41,7 +41,7 @@ export default function Terms() {
                     <p>
                         If you ask within {REFUND_DAYS} days of buying, you get your money back. Write to us through
                         the contact page with the email address you used at checkout. Payments and refunds are handled
-                        by LemonSqueezy. This does not take away any rights the law gives you where you live.
+                        by Kelviq, or by Lemon Squeezy, our previous payment provider, if that is the name on your receipt. This does not take away any rights the law gives you where you live.
                     </p>
 
                     <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">4. Disclaimer</h2>

@@ -122,7 +122,7 @@ export default function Privacy() {
 
                     <h2 className="mt-10 mb-4 text-2xl font-semibold text-white">6. Payments</h2>
                     <p>
-                        Purchases are handled by LemonSqueezy as merchant of record. Payment details are
+                        Purchases are handled by Kelviq as merchant of record. Lemon Squeezy was our previous payment provider and handled earlier purchases. Payment details are
                         entered on their checkout and are never seen by, or passed to, this app.
                     </p>
 

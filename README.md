@@ -46,5 +46,5 @@ GROUP BY placement, source ORDER BY clicks DESC
 Run it with the Analytics Engine SQL API
 (`https://api.cloudflare.com/client/v4/accounts/<account_id>/analytics_engine/sql`).
 
-Every checkout link also carries `placement`, `page` and `source` as LemonSqueezy custom
-data, so each **paid order** shows where the buyer came from (order → Custom data).
+These are clicks, not sales. Kelviq's static checkout link cannot carry `placement`, `page`
+or `source`, so a **paid order** does not show where the buyer came from.
